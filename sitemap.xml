@@ -1,173 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-
-  <url>
-    <loc>https://www.cyloguatemala.me/</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.00</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/Catalogo-digital-2026.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/Catalogo-digital-2026.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/blog/</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.78</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/blog/"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/blog/como-elegir-empaques-para-delivery-en-guatemala.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.68</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/blog/como-elegir-empaques-para-delivery-en-guatemala.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/blog/compras-por-volumen-insumos-para-alimentos.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.68</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/blog/compras-por-volumen-insumos-para-alimentos.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/blog/contenedores-alimentos-hoteles-catering.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.68</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/blog/contenedores-alimentos-hoteles-catering.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/blog/control-inventario-insumos-foodservice.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.68</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/blog/control-inventario-insumos-foodservice.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/blog/desechables-para-restaurantes-guatemala-guia-compra.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.68</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/blog/desechables-para-restaurantes-guatemala-guia-compra.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/blog/diferencias-empaques-reciclables-biodegradables-compostables.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.68</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/blog/diferencias-empaques-reciclables-biodegradables-compostables.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/blog/utensilios-cocina-restaurante-cafeteria.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.68</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/blog/utensilios-cocina-restaurante-cafeteria.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/blog/vajilla-cristaleria-restaurantes-guatemala.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.68</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/blog/vajilla-cristaleria-restaurantes-guatemala.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/contacto.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/contacto.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/nosotros.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/nosotros.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/purificadores-agua.html</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/purificadores-agua.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/productos/sistema-uv-aquapure.html</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/productos/sistema-uv-aquapure.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/productos/osmosis-inversa-aquapure.html</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/productos/osmosis-inversa-aquapure.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/productos/ozono-acrilico-aquapure.html</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/productos/ozono-acrilico-aquapure.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/productos/ozono-vitro-aquapure.html</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/productos/ozono-vitro-aquapure.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/blog/comparativa-sistemas-filtracion-agua.html</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.60</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/blog/comparativa-sistemas-filtracion-agua.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/blog/cuanto-ahorras-al-dejar-el-garrafon-de-agua.html</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.60</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/blog/cuanto-ahorras-al-dejar-el-garrafon-de-agua.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.cyloguatemala.me/blog/mantenimiento-basico-de-purificadores-de-agua.html</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.60</priority>
-    <xhtml:link rel="alternate" hreflang="es-GT" href="https://www.cyloguatemala.me/blog/mantenimiento-basico-de-purificadores-de-agua.html"/>
-  </url>
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.cyloguatemala.me/</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.cyloguatemala.me/Catalogo-digital-2026.html</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.cyloguatemala.me/purificadores-agua.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.cyloguatemala.me/nosotros.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.cyloguatemala.me/contacto.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.cyloguatemala.me/blog/index.html</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.cyloguatemala.me/politica-de-privacidad.html</loc><lastmod>2026-11-26</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://www.cyloguatemala.me/blog/como-elegir-empaques-para-delivery-en-guatemala.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.cyloguatemala.me/blog/comparativa-sistemas-filtracion-agua.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.cyloguatemala.me/blog/compras-por-volumen-insumos-para-alimentos.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.cyloguatemala.me/blog/contenedores-alimentos-hoteles-catering.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.cyloguatemala.me/blog/control-inventario-insumos-foodservice.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.cyloguatemala.me/blog/cuanto-ahorras-al-dejar-el-garrafon-de-agua.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.cyloguatemala.me/blog/desechables-para-restaurantes-guatemala-guia-compra.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.cyloguatemala.me/blog/diferencias-empaques-reciclables-biodegradables-compostables.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.cyloguatemala.me/blog/mantenimiento-basico-de-purificadores-de-agua.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.cyloguatemala.me/blog/utensilios-cocina-restaurante-cafeteria.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.cyloguatemala.me/blog/vajilla-cristaleria-restaurantes-guatemala.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

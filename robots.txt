@@ -1,8 +1,8 @@
-User-agent: *
+﻿User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://www.cyloguatemala.me/sitemap.xml
+# Recursos internos sin valor de búsqueda
+Disallow: /_tools/
 
-# Bloquear archivos innecesarios
-Disallow: /img/.keep
+Sitemap: https://www.cyloguatemala.me/sitemap.xml
+Sitemap: https://www.cyloguatemala.me/sitemap_productos.xml
