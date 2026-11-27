@@ -250,6 +250,324 @@
     });
   }
 
+  /* ---------- 8. Carrito de cotización ---------- */
+  var QUOTE_KEY = 'cylo_quote_cart_v1';
+  var QUOTE_WA = '50240545591';
+
+  function readQuoteCart() {
+    try {
+      var raw = localStorage.getItem(QUOTE_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(list)) return [];
+      return list.filter(function (item) {
+        return item && item.sku && item.name;
+      }).map(function (item) {
+        return {
+          sku: String(item.sku).slice(0, 60),
+          name: String(item.name).slice(0, 220),
+          price: Math.max(0, Number(item.price) || 0),
+          units: String(item.units || '').slice(0, 80),
+          url: String(item.url || '').slice(0, 300),
+          image: String(item.image || '').slice(0, 500),
+          qty: Math.min(999, Math.max(1, parseInt(item.qty, 10) || 1))
+        };
+      });
+    } catch (e) { return []; }
+  }
+
+  function initQuoteCart() {
+    var toggle = $('#quoteCartToggle');
+    var root = $('#quoteCart');
+    if (!toggle || !root) return;
+
+    var listEl = $('#quoteCartItems');
+    var emptyEl = $('#quoteCartEmpty');
+    var footEl = $('#quoteCartFoot');
+    var totalEl = $('#quoteCartTotal');
+    var headCount = $('#quoteCartHeadCount');
+    var badge = $('#quoteCartCount');
+    var waLink = $('#quoteCartWhatsApp');
+    var floatBtn = $('#quoteCartFloat');
+    var floatCount = $('#quoteCartFloatCount');
+    var toast = $('#cartToast');
+    var toastText = $('#cartToastText');
+    var toastOpen = $('#cartToastOpen');
+    var cart = readQuoteCart();
+    var lastFocus = null;
+    var toastTimer = null;
+
+    function money(n) {
+      return 'Q' + (Number(n) || 0).toLocaleString('es-GT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+      });
+    }
+
+    function save() {
+      try { localStorage.setItem(QUOTE_KEY, JSON.stringify(cart)); } catch (e) {}
+    }
+
+    function count() {
+      return cart.reduce(function (sum, item) { return sum + item.qty; }, 0);
+    }
+
+    function subtotal() {
+      return cart.reduce(function (sum, item) { return sum + item.price * item.qty; }, 0);
+    }
+
+    function waMessage() {
+      var lines = ['Hola CYLO, quiero cotizar esta orden:', ''];
+      cart.forEach(function (item) {
+        var line = '• ' + item.qty + ' × ' + item.name + ' (SKU ' + item.sku + ')';
+        if (item.units) line += ' — ' + item.units;
+        if (item.price > 0) {
+          line += ' — ' + money(item.price) + ' c/u — Subtotal ' + money(item.price * item.qty);
+        }
+        lines.push(line);
+      });
+      lines.push('', 'Total estimado: ' + money(subtotal()), '', 'Confirmar disponibilidad, precio vigente, impuestos y entrega.');
+      return lines.join('\n');
+    }
+
+    function render() {
+      var totalQty = count();
+      if (badge) { badge.textContent = totalQty; badge.hidden = totalQty === 0; }
+      if (floatCount) floatCount.textContent = totalQty;
+      if (floatBtn) {
+        floatBtn.hidden = totalQty === 0;
+        floatBtn.setAttribute('aria-expanded', root.classList.contains('is-open') ? 'true' : 'false');
+      }
+      toggle.setAttribute('aria-label', totalQty
+        ? 'Abrir carrito de cotización, ' + totalQty + (totalQty === 1 ? ' caja' : ' cajas')
+        : 'Abrir carrito de cotización');
+      if (headCount) headCount.textContent = totalQty + (totalQty === 1 ? ' caja' : ' cajas');
+      if (totalEl) totalEl.textContent = money(subtotal());
+      if (emptyEl) emptyEl.hidden = cart.length !== 0;
+      if (footEl) footEl.hidden = cart.length === 0;
+      if (waLink) waLink.href = 'https://wa.me/' + QUOTE_WA + '?text=' + encodeURIComponent(waMessage());
+      if (!listEl) return;
+      listEl.innerHTML = cart.map(function (item) {
+        var image = item.image && /^https?:\/\//.test(item.image)
+          ? '<img src="' + escapeHtml(item.image) + '" alt="" loading="lazy" decoding="async">'
+          : '<span class="quote-cart-noimg" aria-hidden="true">CY</span>';
+        var href = item.url && (/^\//.test(item.url) || /^https?:\/\//.test(item.url)) ? escapeHtml(item.url) : '';
+        var name = href
+          ? '<a class="quote-cart-name" href="' + href + '">' + escapeHtml(item.name) + '</a>'
+          : '<span class="quote-cart-name">' + escapeHtml(item.name) + '</span>';
+        return '<div class="quote-cart-item" data-key="' + escapeHtml((item.url || '') + '|' + item.sku) + '" data-sku="' + escapeHtml(item.sku) + '">' +
+          '<div class="quote-cart-thumb">' + image + '</div>' +
+          '<div class="quote-cart-info">' +
+            '<span class="quote-cart-sku">' + escapeHtml(item.sku) + '</span>' +
+            name +
+            (item.units ? '<span class="quote-cart-units">' + escapeHtml(item.units) + '</span>' : '') +
+            '<div class="quote-cart-line">' +
+              '<span class="quote-cart-price">' + (item.price > 0 ? money(item.price) + ' <small>c/u</small>' : 'Precio a confirmar') + '</span>' +
+              '<div class="quote-cart-qty">' +
+                '<button type="button" data-cart-dec aria-label="Quitar una caja de ' + escapeHtml(item.name) + '">−</button>' +
+                '<span aria-live="polite">' + item.qty + '</span>' +
+                '<button type="button" data-cart-inc aria-label="Agregar una caja de ' + escapeHtml(item.name) + '">+</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" class="quote-cart-remove" data-cart-remove aria-label="Quitar ' + escapeHtml(item.name) + ' del carrito">×</button>' +
+        '</div>';
+      }).join('');
+    }
+
+    function showToast(message) {
+      if (!toast || !toastText) return;
+      toastText.textContent = message;
+      toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('is-visible'); }, 4200);
+    }
+
+    function openCart() {
+      lastFocus = document.activeElement;
+      root.classList.add('is-open');
+      root.setAttribute('aria-hidden', 'false');
+      toggle.setAttribute('aria-expanded', 'true');
+      if (floatBtn) floatBtn.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('cart-open');
+      var close = root.querySelector('.quote-cart-close');
+      if (close) close.focus();
+    }
+
+    function closeCart() {
+      root.classList.remove('is-open');
+      root.setAttribute('aria-hidden', 'true');
+      toggle.setAttribute('aria-expanded', 'false');
+      if (floatBtn) floatBtn.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('cart-open');
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    }
+
+    function add(data, qty) {
+      var sku = String(data.sku || '').trim();
+      if (!sku) return;
+      var quantity = Math.min(999, Math.max(1, parseInt(qty, 10) || 1));
+      var name = String(data.name || data.product || 'Producto CYLO').trim();
+      var url = String(data.url || '').trim();
+      var key = url + '|' + sku;
+      var found = cart.filter(function (item) { return (String(item.url || '') + '|' + item.sku) === key; })[0];
+      if (found) {
+        found.qty = Math.min(999, found.qty + quantity);
+      } else {
+        cart.push({
+          sku: sku,
+          name: name,
+          price: Math.max(0, parseFloat(data.price) || 0),
+          units: String(data.units || data.unitsLabel || '').trim(),
+          url: url,
+          image: String(data.image || '').trim(),
+          qty: quantity
+        });
+      }
+      save();
+      render();
+      showToast('Añadido: ' + name);
+    }
+
+    function printQuote() {
+      if (!cart.length) return;
+      var win = window.open('', '_blank', 'width=880,height=1000');
+      if (!win) {
+        showToast('Activa las ventanas emergentes para imprimir.');
+        return;
+      }
+      var now = new Date();
+      var num = 'CYLO-' + String(Math.floor(100000 + Math.random() * 900000));
+      var date = now.toLocaleDateString('es-GT', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      var rows = cart.map(function (item) {
+        return '<tr><td>' + item.qty + '</td><td><strong>' + escapeHtml(item.name) + '</strong><br><small>' + escapeHtml(item.sku) + (item.units ? ' | ' + escapeHtml(item.units) : '') + '</small></td><td>' + (item.price > 0 ? money(item.price) : 'A confirmar') + '</td><td>' + (item.price > 0 ? money(item.price * item.qty) : '—') + '</td></tr>';
+      }).join('');
+      var doc = '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Cotización ' + num + ' | CYLO Guatemala</title><style>' +
+        '@page{size:A4;margin:16mm}body{font-family:Georgia,serif;color:#1d2942;margin:0;font-size:12px}h1{font-size:30px;margin:0;color:#2A3D74;letter-spacing:-.02em}.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #2A3D74;padding-bottom:18px;margin-bottom:26px}.brand small{display:block;font-family:Arial,sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#b26748;margin-top:6px}.meta{text-align:right;font-family:Arial,sans-serif;font-size:10px;color:#526078;line-height:1.7}.meta strong{display:block;color:#2A3D74;font-size:12px}h2{font-size:18px;color:#2A3D74;margin:0 0 4px}.intro{font-family:Arial,sans-serif;font-size:11px;color:#526078;line-height:1.6;margin-bottom:18px}table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:10px}th{text-align:left;text-transform:uppercase;letter-spacing:.1em;font-size:8px;color:#fff;background:#2A3D74;padding:9px 8px}td{padding:10px 8px;border-bottom:1px solid #ddd8cf;vertical-align:top}td:nth-child(1){width:38px}td:nth-child(3),td:nth-child(4){width:92px;text-align:right}small{color:#667386}.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding:14px 0;border-top:1px solid #2A3D74;border-bottom:1px solid #ddd8cf}.total span{font-family:Arial,sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#526078}.total strong{font-size:22px;color:#2A3D74}.note{font-family:Arial,sans-serif;font-size:9px;line-height:1.6;color:#667386;margin-top:18px}.foot{position:fixed;bottom:0;left:0;right:0;border-top:1px solid #ddd8cf;padding-top:8px;font-family:Arial,sans-serif;font-size:9px;color:#526078;display:flex;justify-content:space-between}</style></head><body>' +
+        '<div class="top"><div class="brand"><h1>CYLO GUATEMALA</h1><small>UNA SOLUCIÓN ESTRATÉGICA</small></div><div class="meta"><strong>COTIZACIÓN COMERCIAL</strong>Folio: ' + num + '<br>Fecha: ' + date + '</div></div>' +
+        '<p class="intro">Cotización generada desde el catálogo en línea. Los precios son de referencia por caja y están sujetos a confirmación de disponibilidad, impuestos y entrega.</p>' +
+        '<table><thead><tr><th>Cant.</th><th>Descripción</th><th>Precio U.</th><th>Subtotal</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<div class="total"><span>Total Estimado:</span><strong>' + money(subtotal()) + '</strong></div>' +
+        '<p class="note">Documento generado para validación de inventario en PDF. Sujeto a confirmación de disponibilidad y precio. Para confirmar tu orden, envíala por WhatsApp al +502 4054-5591.</p>' +
+        '<div class="foot"><span>cyloguatemala.me</span><span>+502 4054-5591</span></div>' +
+        '</body></html>';
+      win.document.open();
+      win.document.write(doc);
+      win.document.close();
+      setTimeout(function () {
+        try { win.focus(); win.print(); } catch (e) {}
+      }, 350);
+    }
+
+    toggle.addEventListener('click', openCart);
+    if (floatBtn) floatBtn.addEventListener('click', openCart);
+    root.querySelectorAll('[data-cart-close]').forEach(function (el) {
+      el.addEventListener('click', closeCart);
+    });
+    if (toastOpen) {
+      toastOpen.addEventListener('click', function () {
+        if (toast) toast.classList.remove('is-visible');
+        openCart();
+      });
+    }
+    var clearBtn = $('#quoteCartClear');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        if (!cart.length) return;
+        if (!window.confirm('¿Vaciar tu carrito de cotización?')) return;
+        cart = [];
+        save();
+        render();
+        showToast('Carrito vacío');
+      });
+    }
+    var printBtn = $('#quoteCartPrint');
+    if (printBtn) printBtn.addEventListener('click', printQuote);
+
+    if (listEl) {
+      listEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        var row = btn.closest('.quote-cart-item');
+        if (!row) return;
+        var key = row.getAttribute('data-key');
+        var index = -1;
+        cart.forEach(function (item, i) { if ((String(item.url || '') + '|' + item.sku) === key) index = i; });
+        if (index < 0) return;
+        if (btn.hasAttribute('data-cart-inc')) {
+          cart[index].qty = Math.min(999, cart[index].qty + 1);
+        } else if (btn.hasAttribute('data-cart-dec')) {
+          cart[index].qty -= 1;
+          if (cart[index].qty <= 0) cart.splice(index, 1);
+        } else if (btn.hasAttribute('data-cart-remove')) {
+          cart.splice(index, 1);
+        } else {
+          return;
+        }
+        save();
+        render();
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-quote-add]');
+      if (!btn) return;
+      e.preventDefault();
+      var box = btn.closest('.purchase-box');
+      var data;
+      if (box) {
+        data = {
+          sku: box.getAttribute('data-sku'),
+          name: box.getAttribute('data-product'),
+          price: box.getAttribute('data-price'),
+          units: box.getAttribute('data-units-label'),
+          url: box.getAttribute('data-url'),
+          image: box.getAttribute('data-image')
+        };
+      } else {
+        data = btn.dataset;
+      }
+      var qtyEl = box ? box.querySelector('#qtyValue') : null;
+      var qty = qtyEl ? (parseInt(qtyEl.textContent, 10) || 1) : 1;
+      add(data, qty);
+      if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.innerHTML);
+      btn.classList.add('is-added');
+      btn.innerHTML = '<span aria-hidden="true">✓</span> Añadido';
+      clearTimeout(btn._quoteTimer);
+      btn._quoteTimer = setTimeout(function () {
+        btn.classList.remove('is-added');
+        btn.innerHTML = btn.getAttribute('data-label');
+      }, 1600);
+    });
+
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeCart(); return; }
+      if (e.key !== 'Tab') return;
+      var nodes = root.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      var visible = Array.prototype.filter.call(nodes, function (el) { return el.offsetParent !== null; });
+      if (!visible.length) return;
+      var first = visible[0];
+      var last = visible[visible.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    render();
+  }
+
+  function initQuoteFormBridge() {
+    var form = $('#quoteForm');
+    var items = $('#f-items');
+    if (!form || !items) return;
+    var cart = readQuoteCart();
+    if (!cart.length || items.value.trim()) return;
+    items.value = cart.map(function (item) {
+      return item.qty + ' × ' + item.name + ' (SKU ' + item.sku + ')';
+    }).join('\n');
+  }
+
   /* ---------- 9. Año dinámico ---------- */
   function initYear() {
     $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
@@ -264,6 +582,8 @@
     initCarousel();
     initCatalog();
     initPurchase();
+    initQuoteCart();
+    initQuoteFormBridge();
     initCookies();
     initYear();
   }
