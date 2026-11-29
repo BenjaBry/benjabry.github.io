@@ -130,6 +130,7 @@
     }
 
     if (input) {
+      if (state.q) input.value = params.get('q') || '';
       var t;
       input.addEventListener('input', function () {
         state.q = input.value;
@@ -350,7 +351,7 @@
       if (waLink) waLink.href = 'https://wa.me/' + QUOTE_WA + '?text=' + encodeURIComponent(waMessage());
       if (!listEl) return;
       listEl.innerHTML = cart.map(function (item) {
-        var image = item.image && /^https?:\/\//.test(item.image)
+        var image = item.image && /^(https?:\/\/|\/)/.test(item.image)
           ? '<img src="' + escapeHtml(item.image) + '" alt="" loading="lazy" decoding="async">'
           : '<span class="quote-cart-noimg" aria-hidden="true">CY</span>';
         var href = item.url && (/^\//.test(item.url) || /^https?:\/\//.test(item.url)) ? escapeHtml(item.url) : '';

@@ -15,6 +15,7 @@
 ## Páginas principales
 - [Inicio](https://www.cyloguatemala.me/)
 - [Catálogo completo](https://www.cyloguatemala.me/Catalogo-digital-2026.html)
+- [Ofertas de bodega](https://www.cyloguatemala.me/ofertas.html)
 - [Nosotros](https://www.cyloguatemala.me/nosotros.html)
 - [Contacto y cotizaciones](https://www.cyloguatemala.me/contacto.html)
 - [Purificadores AquaPure](https://www.cyloguatemala.me/purificadores-agua.html)
