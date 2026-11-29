@@ -276,10 +276,10 @@
     } catch (e) { return []; }
   }
 
-  function initQuoteCart() {
-    var toggle = $('#quoteCartToggle');
-    var root = $('#quoteCart');
-    if (!toggle || !root) return;
+    function initQuoteCart() {
+      var toggle = $('#quoteCartToggle');
+      var root = $('#quoteCart');
+      if (!toggle || !root) return;
 
     var listEl = $('#quoteCartItems');
     var emptyEl = $('#quoteCartEmpty');
@@ -287,15 +287,28 @@
     var totalEl = $('#quoteCartTotal');
     var headCount = $('#quoteCartHeadCount');
     var badge = $('#quoteCartCount');
-    var waLink = $('#quoteCartWhatsApp');
-    var floatBtn = $('#quoteCartFloat');
-    var floatCount = $('#quoteCartFloatCount');
-    var toast = $('#cartToast');
-    var toastText = $('#cartToastText');
-    var toastOpen = $('#cartToastOpen');
-    var cart = readQuoteCart();
-    var lastFocus = null;
-    var toastTimer = null;
+      var waLink = $('#quoteCartWhatsApp');
+      var floatBtn = $('#quoteCartFloat');
+      var floatCount = $('#quoteCartFloatCount');
+      var toast = $('#cartToast');
+      var toastText = $('#cartToastText');
+      var toastOpen = $('#cartToastOpen');
+      var cart = readQuoteCart();
+      var lastFocus = null;
+      var toastTimer = null;
+
+      if (waLink) {
+        waLink.addEventListener('click', function () {
+          try {
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'whatsapp_order_click', {
+                cart_items: count(),
+                cart_subtotal: subtotal()
+              });
+            }
+          } catch (e) {}
+        });
+      }
 
     function money(n) {
       return 'Q' + (Number(n) || 0).toLocaleString('es-GT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -484,8 +497,20 @@
         showToast('Carrito vacío');
       });
     }
-    var printBtn = $('#quoteCartPrint');
-    if (printBtn) printBtn.addEventListener('click', printQuote);
+      var printBtn = $('#quoteCartPrint');
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          try {
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'quote_pdf_click', {
+                cart_items: count(),
+                cart_subtotal: subtotal()
+              });
+            }
+          } catch (e) {}
+          printQuote();
+        });
+      }
 
     if (listEl) {
       listEl.addEventListener('click', function (e) {
@@ -558,36 +583,51 @@
     render();
   }
 
-  function initQuoteFormBridge() {
-    var form = $('#quoteForm');
-    var items = $('#f-items');
-    if (!form || !items) return;
-    var cart = readQuoteCart();
-    if (!cart.length || items.value.trim()) return;
-    items.value = cart.map(function (item) {
-      return item.qty + ' × ' + item.name + ' (SKU ' + item.sku + ')';
-    }).join('\n');
-  }
+    function initQuoteFormBridge() {
+      var form = $('#quoteForm');
+      var items = $('#f-items');
+      if (!form || !items) return;
+      var cart = readQuoteCart();
+      if (!cart.length || items.value.trim()) return;
+      items.value = cart.map(function (item) {
+        return item.qty + ' × ' + item.name + ' (SKU ' + item.sku + ')';
+      }).join('\n');
+    }
 
-  /* ---------- 9. Año dinámico ---------- */
-  function initYear() {
-    $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
-  }
+    /* ---------- Solicitar por WhatsApp (PDP) ---------- */
+    function initWhatsAppRequestTracking() {
+      // Botón “Solicitar por WhatsApp” en fichas de producto
+      $$('.purchase-direct').forEach(function (a) {
+        a.addEventListener('click', function () {
+          try {
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'whatsapp_request_click');
+            }
+          } catch (e) {}
+        });
+      });
+    }
+
+    /* ---------- 9. Año dinámico ---------- */
+    function initYear() {
+      $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+    }
 
   /* ---------- init ---------- */
-  function init() {
-    initNav();
-    initHeaderScroll();
-    initReveal();
-    initFaq();
-    initCarousel();
-    initCatalog();
-    initPurchase();
-    initQuoteCart();
-    initQuoteFormBridge();
-    initCookies();
-    initYear();
-  }
+    function init() {
+      initNav();
+      initHeaderScroll();
+      initReveal();
+      initFaq();
+      initCarousel();
+      initCatalog();
+      initPurchase();
+      initQuoteCart();
+      initQuoteFormBridge();
+      initWhatsAppRequestTracking();
+      initCookies();
+      initYear();
+    }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

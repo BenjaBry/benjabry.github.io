@@ -293,6 +293,7 @@ document.getElementById('quoteForm').addEventListener('submit', function(e){
     'Negocio: ' + g('f-business') + '\n' +
     'Telefono: ' + g('f-phone') + '\n' +
     'Productos: ' + g('f-items');
+  try { if (typeof window.gtag === 'function') window.gtag('event', 'contact_form_submit'); } catch (e) {}
   window.open('https://wa.me/50240545591?text=' + encodeURIComponent(msg), '_blank');
 });
 </script>
