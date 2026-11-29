@@ -221,14 +221,27 @@
     window.__cyloAnalyticsLoaded = true;
     var id = document.documentElement.getAttribute('data-ga4');
     if (!id) return;
+
+    // Importante: primero definimos dataLayer/gtag y luego insertamos el script.
+    // Esto evita condiciones de carrera donde el script de gtag ejecuta antes de que exista la cola.
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
+
     window.gtag('js', new Date());
     window.gtag('config', id, { anonymize_ip: true });
+
+    // Probe: si esto no aparece en GA4, entonces los eventos custom no están llegando.
+    try {
+      window.gtag('event', 'cylo_probe_event', {
+        page_path: window.location.pathname,
+        transport_type: 'beacon'
+      });
+    } catch (e) {}
   }
 
   function initCookies() {
