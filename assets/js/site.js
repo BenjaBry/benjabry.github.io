@@ -360,6 +360,20 @@
         });
       }
 
+      var payBtn = document.getElementById('quoteCartPay');
+      if (payBtn) {
+        payBtn.addEventListener('click', function () {
+          try {
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'card_payment_click', {
+                currency: 'GTQ',
+                value: subtotal() * 1.05
+              });
+            }
+          } catch (e) {}
+        });
+      }
+
     function money(n) {
       return 'Q' + (Number(n) || 0).toLocaleString('es-GT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
@@ -394,9 +408,9 @@
       });
       lines.push('', 'Subtotal (sin IVA): ' + money(subtotal()),
         'IVA (5%): ' + money(subtotal() * 0.05),
-        'Total estimado: ' + money(subtotal() * 1.05),
-        'Envio: gratis (incluido en todos los pedidos).',
-        '', 'Confirmar disponibilidad y precio vigente.');
+        'Total a pagar: ' + money(subtotal() * 1.05),
+        'Envío: gratis (incluido en todos los pedidos).',
+        '', 'Si ya pagaste con tarjeta, envía aquí tu comprobante.');
       return lines.join('\n');
     }
 
@@ -421,6 +435,11 @@
       if (emptyEl) emptyEl.hidden = cart.length !== 0;
       if (footEl) footEl.hidden = cart.length === 0;
       if (waLink) waLink.href = 'https://wa.me/' + QUOTE_WA + '?text=' + encodeURIComponent(waMessage());
+      var payLink = document.getElementById('quoteCartPay');
+      if (payLink) {
+        var tot = subtotal() * 1.05;
+        payLink.href = 'https://app.recurrente.com/s/ac_x4al09jr/pagar/' + tot.toFixed(2) + '/GTQ';
+      }
       if (!listEl) return;
       listEl.innerHTML = cart.map(function (item) {
         var image = item.image && /^(https?:\/\/|\/)/.test(item.image)

@@ -1383,6 +1383,14 @@ a.quote-cart-name:hover { color: var(--accent); }
 .quote-cart-qty-input { width: 52px; text-align: center; font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--navy); background: #fff; border: 1px solid var(--line, rgba(19,26,42,.14)); border-radius: 8px; padding: 6px 2px; -moz-appearance: textfield; appearance: textfield; }
 .quote-cart-qty-input::-webkit-outer-spin-button, .quote-cart-qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .quote-cart-qty-input:focus { outline: 2px solid var(--ship-green); outline-offset: 1px; }
+.quote-cart-pay { display: flex; align-items: center; justify-content: center; gap: 8px; background: #fff; color: var(--navy); border: 2px solid var(--ship-green); font-family: var(--font-label); font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 12px 14px; border-radius: 12px; text-decoration: none; margin-bottom: 10px; transition: background .15s ease; }
+.quote-cart-pay:hover { background: #EAF6EF; }
+.pay-card { display: flex; flex-direction: column; gap: 12px; padding: 26px; border: 1px solid var(--line); border-radius: 16px; background: #fff; max-width: 460px; }
+.pay-label { font-family: var(--font-label); font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.pay-input { width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 10px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--navy); -moz-appearance: textfield; appearance: textfield; }
+.pay-input::-webkit-outer-spin-button, .pay-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.pay-input:focus { outline: 2px solid var(--ship-green); outline-offset: 1px; }
+.pay-link.is-disabled { opacity: .55; pointer-events: none; }
 .quote-cart-note { margin: 8px 0 15px; font-size: 0.66rem; line-height: 1.5; color: var(--muted); }
 .quote-cart-pdf {
   width: 100%;
