@@ -687,11 +687,15 @@
           var show = zigiBox.hidden;
           zigiBox.hidden = !show;
           zigiBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
-          try {
-            if (show && typeof window.gtag === 'function') {
+        zigiBtn.textContent = show ? 'Ocultar QR de Zigi' : 'Pagar con Zigi (QR)';
+        try {
+          if (show) {
+            zigiBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            if (typeof window.gtag === 'function') {
               window.gtag('event', 'zigi_payment_click', { currency: 'GTQ', value: grandTotal() });
             }
-          } catch (e) {}
+          }
+        } catch (e) {}
         });
       }
     }
