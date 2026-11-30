@@ -1399,11 +1399,11 @@ a.quote-cart-name:hover { color: var(--accent); }
 .quote-cart-zigi:hover { background: #f0f3f8; }
 .zigi-box { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--line, #ddd8cf); border-radius: 10px; margin-bottom: 8px; background: #fff; }
 .zigi-box[hidden] { display: none; }
-.zigi-box img { width: 84px; height: 84px; flex: 0 0 auto; border-radius: 6px; }
+.zigi-box img { width: 110px; height: 110px; flex: 0 0 auto; border-radius: 6px; }
 .zigi-box p { margin: 0; font-size: .72rem; line-height: 1.5; color: var(--ink, #1d2942); }
 .zigi-box strong { color: var(--navy); }
 .zigi-contact { display: flex; align-items: center; gap: 18px; margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-.zigi-contact img { width: 140px; height: 140px; flex: 0 0 auto; border-radius: 8px; }
+.zigi-contact img { width: 220px; height: 220px; flex: 0 0 auto; border-radius: 8px; }
 .zigi-contact h3 { font-size: 1rem; margin: 0 0 6px; }
 .zigi-contact p { margin: 0; font-size: .82rem; line-height: 1.55; color: var(--ink, #1d2942); }
 .quote-cart-note { margin: 5px 0 8px; font-size: 0.62rem; line-height: 1.45; color: var(--muted); }
