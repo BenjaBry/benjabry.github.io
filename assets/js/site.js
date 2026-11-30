@@ -200,7 +200,7 @@
     var totalEl = $('#subtotalValue', box);
     var ivaEl = $('#ivaValue', box);
     var grandEl = $('#totalValue', box);
-    var IVA = 0.05; // Pequeño Contribuyente
+    var IVA = 0.05;
     var fmt = function (n) {
       return 'Q' + n.toLocaleString('es-GT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     };
@@ -393,7 +393,7 @@
         lines.push(line);
       });
       lines.push('', 'Subtotal (sin IVA): ' + money(subtotal()),
-        'IVA 5% (Pequeño Contribuyente): ' + money(subtotal() * 0.05),
+        'IVA (5%): ' + money(subtotal() * 0.05),
         'Total estimado: ' + money(subtotal() * 1.05),
         'Envio: gratis (incluido en todos los pedidos).',
         '', 'Confirmar disponibilidad y precio vigente.');
@@ -440,7 +440,7 @@
               '<span class="quote-cart-price">' + (item.price > 0 ? money(item.price) + ' <small>c/u</small>' : 'Precio a confirmar') + '</span>' +
               '<div class="quote-cart-qty">' +
                 '<button type="button" data-cart-dec aria-label="Quitar una caja de ' + escapeHtml(item.name) + '">−</button>' +
-                '<span aria-live="polite">' + item.qty + '</span>' +
+                '<input class="quote-cart-qty-input" type="number" min="1" max="999" step="1" inputmode="numeric" value="' + item.qty + '" data-cart-qty aria-label="Cajas de ' + escapeHtml(item.name) + '">' +
                 '<button type="button" data-cart-inc aria-label="Agregar una caja de ' + escapeHtml(item.name) + '">+</button>' +
               '</div>' +
             '</div>' +
@@ -523,10 +523,10 @@
         '<p class="intro">Cotización generada desde el catálogo en línea. Los precios son de referencia por caja y están sujetos a confirmación de disponibilidad, impuestos y entrega.</p>' +
         '<table><thead><tr><th>Cant.</th><th>Descripción</th><th>Precio U.</th><th>Subtotal</th></tr></thead><tbody>' + rows + '</tbody></table>' +
         '<div class="lines"><div><span>Subtotal (sin IVA):</span><strong>' + money(subtotal()) + '</strong></div>' +
-        '<div><span>IVA 5% (Pequeño Contribuyente):</span><strong>' + money(subtotal() * 0.05) + '</strong></div>' +
+        '<div><span>IVA (5%):</span><strong>' + money(subtotal() * 0.05) + '</strong></div>' +
         '<div><span>Envío:</span><strong>Gratis — incluido</strong></div></div>' +
         '<div class="total"><span>Total Estimado:</span><strong>' + money(subtotal() * 1.05) + '</strong></div>' +
-        '<p class="note">Documento generado para validación de inventario en PDF. Precios sin IVA; se agrega 5% de IVA (Régimen de Pequeño Contribuyente) y se emite factura. Sujeto a confirmación de disponibilidad y precio. Para confirmar tu orden, envíala por WhatsApp al +502 4054-5591.</p>' +
+        '<p class="note">Documento generado para validación de inventario en PDF. Precios sin IVA; se agrega 5% de IVA y se emite factura. Envío gratis incluido en todos los pedidos. Sujeto a confirmación de disponibilidad y precio. Para confirmar tu orden, envíala por WhatsApp al +502 4054-5591.</p>' +
         '<div class="foot"><span>cyloguatemala.me</span><span>+502 4054-5591</span></div>' +
         '</body></html>';
       win.document.open();
@@ -594,6 +594,23 @@
         } else {
           return;
         }
+        save();
+        render();
+      });
+
+      listEl.addEventListener('change', function (e) {
+        var input = e.target.closest('input[data-cart-qty]');
+        if (!input) return;
+        var row = input.closest('.quote-cart-item');
+        if (!row) return;
+        var key = row.getAttribute('data-key');
+        var index = -1;
+        cart.forEach(function (item, i) { if ((String(item.url || '') + '|' + item.sku) === key) index = i; });
+        if (index < 0) return;
+        var qty = parseInt(input.value, 10);
+        if (isNaN(qty) || qty < 1) qty = 1;
+        if (qty > 999) qty = 999;
+        cart[index].qty = qty;
         save();
         render();
       });
