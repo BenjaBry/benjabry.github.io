@@ -1406,7 +1406,7 @@ a.quote-cart-name:hover { color: var(--accent); }
 .zigi-contact img { width: 140px; height: 140px; flex: 0 0 auto; border-radius: 8px; }
 .zigi-contact h3 { font-size: 1rem; margin: 0 0 6px; }
 .zigi-contact p { margin: 0; font-size: .82rem; line-height: 1.55; color: var(--ink, #1d2942); }
-.quote-cart-note { margin: 6px 0 10px; font-size: 0.62rem; line-height: 1.45; color: var(--muted); }
+.quote-cart-note { margin: 5px 0 8px; font-size: 0.62rem; line-height: 1.45; color: var(--muted); }
 .quote-cart-pdf {
   width: 100%;
   min-height: 42px;
@@ -1435,7 +1435,7 @@ a.quote-cart-name:hover { color: var(--accent); }
   color: #fff;
 }
 .quote-cart-send:hover { background: #16713F; border-color: #16713F; color: #fff; }
-.quote-cart-actions { display: flex; gap: 16px; margin-top: 10px; }
+.quote-cart-actions { display: flex; gap: 16px; margin-top: 6px; }
 .quote-cart-actions button { font-family: var(--font-label); font-size: 0.5rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
 .quote-cart-actions button:hover { color: var(--accent); }
 .quote-cart-local { margin-top: 10px; font-size: 0.58rem; color: var(--muted); }
