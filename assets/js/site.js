@@ -459,30 +459,9 @@
       var payLink = document.getElementById('quoteCartPay');
       if (payLink) {
         payLink.href = 'https://app.recurrente.com/s/ac_x4al09jr/pagar/' + cardTotal().toFixed(2) + '/GTQ';
-        payLink.addEventListener('click', function (e) {
-          if (!cart.length) { e.preventDefault(); return; }
-          e.preventDefault();
-          var btn = payLink;
-          btn.textContent = 'Preparando pago...';
-          fetch('https://cylo-pay.ochbenji.workers.dev/', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ items: cart.map(function (item) {
-              return { name: item.name, price: item.price, qty: item.qty };
-            }) })
-          }).then(function (r) { return r.json(); }).then(function (data) {
-            if (data && data.checkout_url) {
-              window.open(data.checkout_url, '_blank', 'noopener');
-            } else {
-              window.open(payLink.href, '_blank', 'noopener');
-            }
-          }).catch(function () {
-            window.open(payLink.href, '_blank', 'noopener');
-          }).finally(function () {
-            btn.textContent = 'Pagar con tarjeta';
-          });
-        });
       }
+      var zigiAmount = document.getElementById('zigiAmount');
+      if (zigiAmount) zigiAmount.textContent = money(grandTotal());
       if (!listEl) return;
       listEl.innerHTML = cart.map(function (item) {
         var image = item.image && /^(https?:\/\/|\/)/.test(item.image)
@@ -749,7 +728,55 @@
       });
     }
 
-    /* ---------- 9. Año dinámico ---------- */
+    /* ---------- Pago con tarjeta (Recurrente) y Zigi ---------- */
+  function initPayLinks() {
+    var payLink = document.getElementById('quoteCartPay');
+    var zigiBtn = document.getElementById('quoteCartZigiBtn');
+    var zigiBox = document.getElementById('zigiBox');
+
+    if (payLink) {
+      payLink.addEventListener('click', function (e) {
+        if (!cart.length) { e.preventDefault(); return; }
+        e.preventDefault();
+        // abrir la ventana en el mismo gesto del usuario para que el
+        // navegador no bloquee el popup despues del fetch
+        var win = window.open('', '_blank');
+        payLink.textContent = 'Preparando pago...';
+        fetch('https://cylo-pay.ochbenji.workers.dev/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: cart.map(function (item) {
+            return { name: item.name, price: item.price, qty: item.qty };
+          }) })
+        }).then(function (r) { return r.json(); }).then(function (data) {
+          var url = (data && data.checkout_url) ? data.checkout_url : payLink.href;
+          if (win) { win.location = url; } else { window.location.href = url; }
+        }).catch(function () {
+          if (win) { win.location = payLink.href; } else { window.location.href = payLink.href; }
+        }).finally(function () {
+          payLink.textContent = 'Pagar con tarjeta';
+        });
+      });
+    }
+
+    if (zigiBtn && zigiBox) {
+      zigiBtn.addEventListener('click', function () {
+        var show = zigiBox.hidden;
+        zigiBox.hidden = !show;
+        zigiBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
+        try {
+          if (show && typeof window.gtag === 'function') {
+            window.gtag('event', 'zigi_payment_click', {
+              currency: 'GTQ',
+              value: grandTotal()
+            });
+          }
+        } catch (e) {}
+      });
+    }
+  }
+
+  /* ---------- 9. Año dinámico ---------- */
     function initYear() {
       $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
     }
@@ -766,6 +793,7 @@
       initQuoteCart();
       initQuoteFormBridge();
       initWhatsAppRequestTracking();
+      initPayLinks();
       initCookies();
       initYear();
     }

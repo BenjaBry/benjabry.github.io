@@ -1391,6 +1391,16 @@ a.quote-cart-name:hover { color: var(--accent); }
 .pay-input::-webkit-outer-spin-button, .pay-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .pay-input:focus { outline: 2px solid var(--ship-red); outline-offset: 1px; }
 .pay-link.is-disabled { opacity: .55; pointer-events: none; }
+.quote-cart-zigi { display: flex; align-items: center; justify-content: center; gap: 8px; background: #fff; color: var(--navy); border: 1.5px solid var(--line-strong, #b9c2d0); font-family: var(--font-label); font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 9px 12px; border-radius: 10px; margin-bottom: 8px; cursor: pointer; transition: background .15s ease; }
+.quote-cart-zigi:hover { background: #f0f3f8; }
+.zigi-box { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--line, #ddd8cf); border-radius: 10px; margin-bottom: 8px; background: #fff; }
+.zigi-box img { width: 84px; height: 84px; flex: 0 0 auto; border-radius: 6px; }
+.zigi-box p { margin: 0; font-size: .72rem; line-height: 1.5; color: var(--ink, #1d2942); }
+.zigi-box strong { color: var(--navy); }
+.zigi-contact { display: flex; align-items: center; gap: 18px; margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.zigi-contact img { width: 140px; height: 140px; flex: 0 0 auto; border-radius: 8px; }
+.zigi-contact h3 { font-size: 1rem; margin: 0 0 6px; }
+.zigi-contact p { margin: 0; font-size: .82rem; line-height: 1.55; color: var(--ink, #1d2942); }
 .quote-cart-note { margin: 6px 0 10px; font-size: 0.62rem; line-height: 1.45; color: var(--muted); }
 .quote-cart-pdf {
   width: 100%;
