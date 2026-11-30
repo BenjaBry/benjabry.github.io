@@ -1370,26 +1370,26 @@ a.quote-cart-name:hover { color: var(--accent); }
 .prod-price small { font-family: var(--font-label); font-size: .62rem; font-weight: 500; letter-spacing: .04em; color: var(--peach, #b26748); margin-left: 4px; white-space: nowrap; }
 
 /* ---------- ENVIO GRATIS: badges de alto impacto ---------- */
-:root { --ship-green: #0E8A45; --ship-green-dark: #0A6B36; }
-.topbar-ship { background: linear-gradient(90deg, var(--ship-green-dark), var(--ship-green)); color: #fff; }
+:root { --ship-red: #C1121F; --ship-red-dark: #8E0D16; }
+.topbar-ship { background: linear-gradient(90deg, var(--ship-red-dark), var(--ship-red)); color: #fff; }
 .topbar-ship p { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-label); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 0; }
-.topbar-ship p strong { font-weight: 800; letter-spacing: .1em; background: #fff; color: var(--ship-green-dark); padding: 2px 7px; border-radius: 4px; }
+.topbar-ship p strong { font-weight: 800; letter-spacing: .1em; background: #fff; color: var(--ship-red-dark); padding: 2px 7px; border-radius: 4px; }
 .ship-truck { flex: 0 0 auto; }
-.ship-badge { display: inline-flex; align-items: center; gap: 9px; background: var(--ship-green); color: #fff; padding: 10px 16px; border-radius: 10px; margin-bottom: 16px; box-shadow: 0 6px 16px rgba(14, 138, 69, .32); }
+.ship-badge { display: inline-flex; align-items: center; gap: 9px; background: var(--ship-red); color: #fff; padding: 10px 16px; border-radius: 10px; margin-bottom: 16px; box-shadow: 0 6px 16px rgba(193, 18, 31, .32); }
 .ship-badge span { font-family: var(--font-label); font-size: .82rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .ship-badge strong { font-weight: 800; letter-spacing: .1em; }
-.offer-ship-badge { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; background: var(--ship-green); color: #fff; font-family: var(--font-label); font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 7px 11px; border-radius: 999px; box-shadow: 0 4px 12px rgba(10, 60, 32, .35); }
-.ship-pill { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--ship-green); color: #fff; font-family: var(--font-label); font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 10px 12px; border-radius: 10px; margin-bottom: 14px; text-align: center; }
+.offer-ship-badge { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; background: var(--ship-red); color: #fff; font-family: var(--font-label); font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 7px 11px; border-radius: 999px; box-shadow: 0 4px 12px rgba(90, 8, 13, .35); }
+.ship-pill { display: none; }
 .quote-cart-qty-input { width: 52px; text-align: center; font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--navy); background: #fff; border: 1px solid var(--line, rgba(19,26,42,.14)); border-radius: 8px; padding: 6px 2px; -moz-appearance: textfield; appearance: textfield; }
 .quote-cart-qty-input::-webkit-outer-spin-button, .quote-cart-qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.quote-cart-qty-input:focus { outline: 2px solid var(--ship-green); outline-offset: 1px; }
-.quote-cart-pay { display: flex; align-items: center; justify-content: center; gap: 8px; background: #fff; color: var(--navy); border: 2px solid var(--ship-green); font-family: var(--font-label); font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 12px 14px; border-radius: 12px; text-decoration: none; margin-bottom: 10px; transition: background .15s ease; }
-.quote-cart-pay:hover { background: #EAF6EF; }
+.quote-cart-qty-input:focus { outline: 2px solid var(--ship-red); outline-offset: 1px; }
+.quote-cart-pay { display: flex; align-items: center; justify-content: center; gap: 8px; background: #fff; color: var(--navy); border: 2px solid var(--ship-red); font-family: var(--font-label); font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 12px 14px; border-radius: 12px; text-decoration: none; margin-bottom: 10px; transition: background .15s ease; }
+.quote-cart-pay:hover { background: #FCEDEE; }
 .pay-card { display: flex; flex-direction: column; gap: 12px; padding: 26px; border: 1px solid var(--line); border-radius: 16px; background: #fff; max-width: 460px; }
 .pay-label { font-family: var(--font-label); font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
 .pay-input { width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 10px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--navy); -moz-appearance: textfield; appearance: textfield; }
 .pay-input::-webkit-outer-spin-button, .pay-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.pay-input:focus { outline: 2px solid var(--ship-green); outline-offset: 1px; }
+.pay-input:focus { outline: 2px solid var(--ship-red); outline-offset: 1px; }
 .pay-link.is-disabled { opacity: .55; pointer-events: none; }
 .quote-cart-note { margin: 8px 0 15px; font-size: 0.66rem; line-height: 1.5; color: var(--muted); }
 .quote-cart-pdf {

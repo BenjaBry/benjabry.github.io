@@ -447,6 +447,29 @@
       var payLink = document.getElementById('quoteCartPay');
       if (payLink) {
         payLink.href = 'https://app.recurrente.com/s/ac_x4al09jr/pagar/' + grandTotal().toFixed(2) + '/GTQ';
+        payLink.addEventListener('click', function (e) {
+          if (!cart.length) { e.preventDefault(); return; }
+          e.preventDefault();
+          var btn = payLink;
+          btn.textContent = 'Preparando pago...';
+          fetch('https://cylo-pay.ochbenji.workers.dev/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ items: cart.map(function (item) {
+              return { name: item.name, price: item.price, qty: item.qty };
+            }) })
+          }).then(function (r) { return r.json(); }).then(function (data) {
+            if (data && data.checkout_url) {
+              window.open(data.checkout_url, '_blank', 'noopener');
+            } else {
+              window.open(payLink.href, '_blank', 'noopener');
+            }
+          }).catch(function () {
+            window.open(payLink.href, '_blank', 'noopener');
+          }).finally(function () {
+            btn.textContent = 'Pagar con tarjeta';
+          });
+        });
       }
       if (!listEl) return;
       listEl.innerHTML = cart.map(function (item) {
