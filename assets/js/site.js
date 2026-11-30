@@ -393,7 +393,7 @@
         lines.push(line);
       });
       lines.push('', 'Subtotal (sin IVA): ' + money(subtotal()),
-        'IVA 5% (Pequeno Contribuyente): ' + money(subtotal() * 0.05),
+        'IVA 5% (Pequeño Contribuyente): ' + money(subtotal() * 0.05),
         'Total estimado: ' + money(subtotal() * 1.05),
         'Envio: gratis (incluido en todos los pedidos).',
         '', 'Confirmar disponibilidad y precio vigente.');
