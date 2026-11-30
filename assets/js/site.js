@@ -210,9 +210,10 @@
       if (qty2) qty2.textContent = qty;
       if (unitsEl) unitsEl.textContent = (qty * units).toLocaleString('es-GT');
       var sub = qty * price;
+      var iva = Math.round(sub * 5) / 100;
       if (totalEl) totalEl.textContent = fmt(sub);
-      if (ivaEl) ivaEl.textContent = fmt(sub * IVA);
-      if (grandEl) grandEl.textContent = fmt(sub * (1 + IVA));
+      if (ivaEl) ivaEl.textContent = fmt(iva);
+      if (grandEl) grandEl.textContent = fmt(sub + iva);
     }
     var dec = $('#qtyMinus', box);
     var inc = $('#qtyPlus', box);
@@ -367,7 +368,7 @@
             if (typeof window.gtag === 'function') {
               window.gtag('event', 'card_payment_click', {
                 currency: 'GTQ',
-                value: subtotal() * 1.05
+                value: grandTotal()
               });
             }
           } catch (e) {}
@@ -396,6 +397,15 @@
       return cart.reduce(function (sum, item) { return sum + item.price * item.qty; }, 0);
     }
 
+    // IVA 5% calculado en centavos para evitar errores de redondeo flotante.
+    function ivaAmount() {
+      return Math.round(subtotal() * 5) / 100;
+    }
+
+    function grandTotal() {
+      return subtotal() + ivaAmount();
+    }
+
     function waMessage() {
       var lines = ['Hola CYLO, quiero cotizar esta orden:', ''];
       cart.forEach(function (item) {
@@ -407,8 +417,8 @@
         lines.push(line);
       });
       lines.push('', 'Subtotal (sin IVA): ' + money(subtotal()),
-        'IVA (5%): ' + money(subtotal() * 0.05),
-        'Total a pagar: ' + money(subtotal() * 1.05),
+        'IVA (5%): ' + money(ivaAmount()),
+        'Total a pagar: ' + money(grandTotal()),
         'Envío: gratis (incluido en todos los pedidos).',
         '', 'Si ya pagaste con tarjeta, envía aquí tu comprobante.');
       return lines.join('\n');
@@ -428,17 +438,15 @@
       if (headCount) headCount.textContent = totalQty + (totalQty === 1 ? ' caja' : ' cajas');
       var subEl = document.getElementById('quoteCartSubtotal');
       var ivaEl = document.getElementById('quoteCartIva');
-      var sub = subtotal();
-      if (subEl) subEl.textContent = money(sub);
-      if (ivaEl) ivaEl.textContent = money(sub * 0.05);
-      if (totalEl) totalEl.textContent = money(sub * 1.05);
+      if (subEl) subEl.textContent = money(subtotal());
+      if (ivaEl) ivaEl.textContent = money(ivaAmount());
+      if (totalEl) totalEl.textContent = money(grandTotal());
       if (emptyEl) emptyEl.hidden = cart.length !== 0;
       if (footEl) footEl.hidden = cart.length === 0;
       if (waLink) waLink.href = 'https://wa.me/' + QUOTE_WA + '?text=' + encodeURIComponent(waMessage());
       var payLink = document.getElementById('quoteCartPay');
       if (payLink) {
-        var tot = subtotal() * 1.05;
-        payLink.href = 'https://app.recurrente.com/s/ac_x4al09jr/pagar/' + tot.toFixed(2) + '/GTQ';
+        payLink.href = 'https://app.recurrente.com/s/ac_x4al09jr/pagar/' + grandTotal().toFixed(2) + '/GTQ';
       }
       if (!listEl) return;
       listEl.innerHTML = cart.map(function (item) {
