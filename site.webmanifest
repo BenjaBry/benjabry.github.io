@@ -1,7 +1,7 @@
 {
   "name": "CYLO Guatemala",
   "short_name": "CYLO",
-  "description": "Insumos para alimentos en Guatemala: empaques, desechables, utensilios, cristalerÃ­a y vajilla.",
+  "description": "Insumos para alimentos en Guatemala: empaques, desechables, utensilios, cristalería y vajilla.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

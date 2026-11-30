@@ -406,6 +406,15 @@
       return subtotal() + ivaAmount();
     }
 
+    // Comision de Recurrente (cuenta personal): 5.25% + Q2 sobre el total con IVA.
+    function payFee() {
+      return Math.round(grandTotal() * 0.0525 * 100) / 100 + 2;
+    }
+
+    function cardTotal() {
+      return grandTotal() + payFee();
+    }
+
     function waMessage() {
       var lines = ['Hola CYLO, quiero cotizar esta orden:', ''];
       cart.forEach(function (item) {
@@ -418,9 +427,10 @@
       });
       lines.push('', 'Subtotal (sin IVA): ' + money(subtotal()),
         'IVA (5%): ' + money(ivaAmount()),
-        'Total a pagar: ' + money(grandTotal()),
         'Envío: gratis (incluido en todos los pedidos).',
-        '', 'Si ya pagaste con tarjeta, envía aquí tu comprobante.');
+        'Si pagas con tarjeta se agrega la comisión de Recurrente (5.25% + Q2): ' + money(payFee()) +
+          ', total tarjeta: ' + money(cardTotal()) + '.',
+        '', 'Envía tu comprobante por este chat para confirmar tu pedido.');
       return lines.join('\n');
     }
 
@@ -438,15 +448,17 @@
       if (headCount) headCount.textContent = totalQty + (totalQty === 1 ? ' caja' : ' cajas');
       var subEl = document.getElementById('quoteCartSubtotal');
       var ivaEl = document.getElementById('quoteCartIva');
+      var feeEl = document.getElementById('quoteCartFee');
       if (subEl) subEl.textContent = money(subtotal());
       if (ivaEl) ivaEl.textContent = money(ivaAmount());
-      if (totalEl) totalEl.textContent = money(grandTotal());
+      if (feeEl) feeEl.textContent = money(payFee());
+      if (totalEl) totalEl.textContent = money(cardTotal());
       if (emptyEl) emptyEl.hidden = cart.length !== 0;
       if (footEl) footEl.hidden = cart.length === 0;
       if (waLink) waLink.href = 'https://wa.me/' + QUOTE_WA + '?text=' + encodeURIComponent(waMessage());
       var payLink = document.getElementById('quoteCartPay');
       if (payLink) {
-        payLink.href = 'https://app.recurrente.com/s/ac_x4al09jr/pagar/' + grandTotal().toFixed(2) + '/GTQ';
+        payLink.href = 'https://app.recurrente.com/s/ac_x4al09jr/pagar/' + cardTotal().toFixed(2) + '/GTQ';
         payLink.addEventListener('click', function (e) {
           if (!cart.length) { e.preventDefault(); return; }
           e.preventDefault();

@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# Recursos internos sin valor de bÃºsqueda
+# Recursos internos sin valor de búsqueda
 Disallow: /_tools/
 
 User-agent: GPTBot
