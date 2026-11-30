@@ -1275,7 +1275,7 @@ body.cart-open { overflow: hidden; }
   justify-content: space-between;
   gap: 18px;
   flex: none;
-  padding: 24px 26px 18px;
+  padding: 16px 26px 12px;
   border-bottom: 1px solid var(--line);
   background: var(--cream);
 }
@@ -1314,7 +1314,7 @@ body.cart-open { overflow: hidden; }
   transition: background 0.2s, color 0.2s;
 }
 .quote-cart-close:hover { background: var(--navy); color: var(--cream); }
-.quote-cart-body { flex: 1; min-height: 120px; overflow-y: auto; padding: 0 26px; }
+.quote-cart-body { flex: 1; min-height: 160px; overflow-y: auto; padding: 0 26px; }
 .quote-cart-item {
   display: grid;
   grid-template-columns: 56px minmax(0, 1fr) 22px;
@@ -1697,7 +1697,7 @@ body.aqua {
   .float-quote { right: 12px; bottom: 70px; padding: 10px 12px; }
   .float-quote > span { display: none; }
   .cart-toast { bottom: 74px; width: max-content; }
-  .quote-cart-head { padding: 20px 18px 16px; }
+  .quote-cart-head { padding: 14px 18px 10px; }
   .quote-cart-body { padding: 0 18px; }
   .quote-cart-foot { padding: 12px 18px max(14px, env(safe-area-inset-bottom)); }
   .quote-cart-item { grid-template-columns: 50px minmax(0, 1fr) 20px; gap: 10px; }
