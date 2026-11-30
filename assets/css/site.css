@@ -1398,6 +1398,7 @@ a.quote-cart-name:hover { color: var(--accent); }
 .quote-cart-zigi { display: flex; align-items: center; justify-content: center; gap: 8px; background: #fff; color: var(--navy); border: 1.5px solid var(--line-strong, #b9c2d0); font-family: var(--font-label); font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 9px 12px; border-radius: 10px; margin-bottom: 8px; cursor: pointer; transition: background .15s ease; }
 .quote-cart-zigi:hover { background: #f0f3f8; }
 .zigi-box { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--line, #ddd8cf); border-radius: 10px; margin-bottom: 8px; background: #fff; }
+.zigi-box[hidden] { display: none; }
 .zigi-box img { width: 84px; height: 84px; flex: 0 0 auto; border-radius: 6px; }
 .zigi-box p { margin: 0; font-size: .72rem; line-height: 1.5; color: var(--ink, #1d2942); }
 .zigi-box strong { color: var(--navy); }
