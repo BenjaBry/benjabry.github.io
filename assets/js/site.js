@@ -227,13 +227,25 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
 
+    // Consent Mode v2: por defecto DENEGADO. GA4 igual recibe pings sin cookies
+    // (medicion agregada) y los eventos aparecen en Realtime e Informes.
+    // Si el usuario acepta, se actualiza a "granted" y se usan cookies.
+    window.gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.appendChild(s);
 
+    // Para depurar en GA4 -> Admin -> DebugView: abrir la pagina con ?ga_debug=1
+    var debugMode = /[?&]ga_debug=1/.test(window.location.search);
     window.gtag('js', new Date());
-    window.gtag('config', id, { anonymize_ip: true });
+    window.gtag('config', id, { anonymize_ip: true, debug_mode: debugMode });
 
     // Probe: si esto no aparece en GA4, entonces los eventos custom no están llegando.
     try {
@@ -244,11 +256,30 @@
     } catch (e) {}
   }
 
+  // Eleva el consentimiento a "granted" cuando el usuario acepta.
+  function grantAnalytics() {
+    try {
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted'
+      });
+    } catch (e) {}
+  }
+
   function initCookies() {
     var banner = $('#cookie-banner');
-    var accepted = false;
-    try { accepted = localStorage.getItem('cyloCookies') === 'accepted'; } catch (e) {}
-    if (accepted) { loadAnalytics(); return; }
+    var state = null;
+    try { state = localStorage.getItem('cyloCookies'); } catch (e) {}
+
+    // GA4 se inicializa SIEMPRE (consent mode). Antes, sin consentimiento
+    // no se enviaba nada y en GA4 no aparecia ningun evento.
+    loadAnalytics();
+
+    if (state === 'accepted') { grantAnalytics(); return; }
+    if (state === 'rejected') { return; }
     if (!banner) return;
     banner.style.display = 'flex';
     var accept = $('#cookieAccept');
@@ -256,7 +287,7 @@
     if (accept) accept.addEventListener('click', function () {
       try { localStorage.setItem('cyloCookies', 'accepted'); } catch (e) {}
       banner.style.display = 'none';
-      loadAnalytics();
+      grantAnalytics();
     });
     if (reject) reject.addEventListener('click', function () {
       try { localStorage.setItem('cyloCookies', 'rejected'); } catch (e) {}
