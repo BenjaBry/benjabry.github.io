@@ -659,7 +659,6 @@
 
       var payLink = document.getElementById('quoteCartPay');
       var zigiBtn = document.getElementById('quoteCartZigiBtn');
-      var zigiBox = document.getElementById('zigiBox');
       if (payLink) {
         payLink.addEventListener('click', function (e) {
           if (!cart.length) { e.preventDefault(); return; }
@@ -682,20 +681,9 @@
           });
         });
       }
-      if (zigiBtn && zigiBox) {
+      if (zigiBtn) {
         zigiBtn.addEventListener('click', function () {
-          var show = zigiBox.hidden;
-          zigiBox.hidden = !show;
-          zigiBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
-        zigiBtn.textContent = show ? 'Ocultar QR de Zigi' : 'Pagar con Zigi (QR)';
-        try {
-          if (show) {
-            zigiBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            if (typeof window.gtag === 'function') {
-              window.gtag('event', 'zigi_payment_click', { currency: 'GTQ', value: grandTotal() });
-            }
-          }
-        } catch (e) {}
+          openZigiModal(grandTotal());
         });
       }
     }
@@ -787,10 +775,58 @@
       initPurchase();
       initQuoteCart();
       initQuoteFormBridge();
+      initZigiModal();
       initWhatsAppRequestTracking();
       initCookies();
       initYear();
     }
+
+  /* ---------- Modal de pago con Zigi ---------- */
+  function openZigiModal(amount) {
+    var m = document.getElementById('zigiModal');
+    if (!m) return;
+    var a = Math.max(0, Number(amount) || 0);
+    var fmt = 'Q' + a.toFixed(2);
+    var e1 = document.getElementById('zigiModalAmount');
+    var e2 = document.getElementById('zigiModalAmount2');
+    if (e1) e1.textContent = fmt;
+    if (e2) e2.textContent = fmt;
+    var copy = document.getElementById('zigiCopyAmount');
+    if (copy) copy.textContent = 'Copiar monto';
+    m.hidden = false;
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'zigi_payment_click', { currency: 'GTQ', value: a });
+      }
+    } catch (err) {}
+  }
+
+  function closeZigiModal() {
+    var m = document.getElementById('zigiModal');
+    if (m) m.hidden = true;
+  }
+
+  function initZigiModal() {
+    var m = document.getElementById('zigiModal');
+    if (!m) return;
+    m.addEventListener('click', function (e) {
+      if (e.target.closest('[data-zigi-close]')) closeZigiModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeZigiModal();
+    });
+    var copy = document.getElementById('zigiCopyAmount');
+    if (copy) {
+      copy.addEventListener('click', function () {
+        var v = (document.getElementById('zigiModalAmount') || {}).textContent || '';
+        try {
+          navigator.clipboard.writeText(v.replace('Q', ''));
+          copy.textContent = '¡Monto copiado!';
+          setTimeout(function () { copy.textContent = 'Copiar monto'; }, 1600);
+        } catch (err) {}
+      });
+    }
+  }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
