@@ -784,7 +784,6 @@
       initQuoteCart();
       initQuoteFormBridge();
       initWhatsAppRequestTracking();
-      initPayLinks();
       initCookies();
       initYear();
     }
