@@ -198,6 +198,9 @@
     var qtyLabel = $('#qtyValue', box);
     var unitsEl = $('#unitsValue', box);
     var totalEl = $('#subtotalValue', box);
+    var ivaEl = $('#ivaValue', box);
+    var grandEl = $('#totalValue', box);
+    var IVA = 0.05; // Pequeño Contribuyente
     var fmt = function (n) {
       return 'Q' + n.toLocaleString('es-GT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     };
@@ -206,7 +209,10 @@
       var qty2 = document.getElementById('qtyValue2');
       if (qty2) qty2.textContent = qty;
       if (unitsEl) unitsEl.textContent = (qty * units).toLocaleString('es-GT');
-      if (totalEl) totalEl.textContent = fmt(qty * price);
+      var sub = qty * price;
+      if (totalEl) totalEl.textContent = fmt(sub);
+      if (ivaEl) ivaEl.textContent = fmt(sub * IVA);
+      if (grandEl) grandEl.textContent = fmt(sub * (1 + IVA));
     }
     var dec = $('#qtyMinus', box);
     var inc = $('#qtyPlus', box);
@@ -386,7 +392,11 @@
         }
         lines.push(line);
       });
-      lines.push('', 'Total estimado: ' + money(subtotal()), '', 'Confirmar disponibilidad, precio vigente, impuestos y entrega.');
+      lines.push('', 'Subtotal (sin IVA): ' + money(subtotal()),
+        'IVA 5% (Pequeno Contribuyente): ' + money(subtotal() * 0.05),
+        'Total estimado: ' + money(subtotal() * 1.05),
+        'Envio: gratis (incluido en todos los pedidos).',
+        '', 'Confirmar disponibilidad y precio vigente.');
       return lines.join('\n');
     }
 
@@ -402,7 +412,12 @@
         ? 'Abrir carrito de cotización, ' + totalQty + (totalQty === 1 ? ' caja' : ' cajas')
         : 'Abrir carrito de cotización');
       if (headCount) headCount.textContent = totalQty + (totalQty === 1 ? ' caja' : ' cajas');
-      if (totalEl) totalEl.textContent = money(subtotal());
+      var subEl = document.getElementById('quoteCartSubtotal');
+      var ivaEl = document.getElementById('quoteCartIva');
+      var sub = subtotal();
+      if (subEl) subEl.textContent = money(sub);
+      if (ivaEl) ivaEl.textContent = money(sub * 0.05);
+      if (totalEl) totalEl.textContent = money(sub * 1.05);
       if (emptyEl) emptyEl.hidden = cart.length !== 0;
       if (footEl) footEl.hidden = cart.length === 0;
       if (waLink) waLink.href = 'https://wa.me/' + QUOTE_WA + '?text=' + encodeURIComponent(waMessage());
@@ -503,12 +518,15 @@
         return '<tr><td>' + item.qty + '</td><td><strong>' + escapeHtml(item.name) + '</strong><br><small>' + escapeHtml(item.sku) + (item.units ? ' | ' + escapeHtml(item.units) : '') + '</small></td><td>' + (item.price > 0 ? money(item.price) : 'A confirmar') + '</td><td>' + (item.price > 0 ? money(item.price * item.qty) : '—') + '</td></tr>';
       }).join('');
       var doc = '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Cotización ' + num + ' | CYLO Guatemala</title><style>' +
-        '@page{size:A4;margin:16mm}body{font-family:Georgia,serif;color:#1d2942;margin:0;font-size:12px}h1{font-size:30px;margin:0;color:#2A3D74;letter-spacing:-.02em}.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #2A3D74;padding-bottom:18px;margin-bottom:26px}.brand small{display:block;font-family:Arial,sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#b26748;margin-top:6px}.meta{text-align:right;font-family:Arial,sans-serif;font-size:10px;color:#526078;line-height:1.7}.meta strong{display:block;color:#2A3D74;font-size:12px}h2{font-size:18px;color:#2A3D74;margin:0 0 4px}.intro{font-family:Arial,sans-serif;font-size:11px;color:#526078;line-height:1.6;margin-bottom:18px}table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:10px}th{text-align:left;text-transform:uppercase;letter-spacing:.1em;font-size:8px;color:#fff;background:#2A3D74;padding:9px 8px}td{padding:10px 8px;border-bottom:1px solid #ddd8cf;vertical-align:top}td:nth-child(1){width:38px}td:nth-child(3),td:nth-child(4){width:92px;text-align:right}small{color:#667386}.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding:14px 0;border-top:1px solid #2A3D74;border-bottom:1px solid #ddd8cf}.total span{font-family:Arial,sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#526078}.total strong{font-size:22px;color:#2A3D74}.note{font-family:Arial,sans-serif;font-size:9px;line-height:1.6;color:#667386;margin-top:18px}.foot{position:fixed;bottom:0;left:0;right:0;border-top:1px solid #ddd8cf;padding-top:8px;font-family:Arial,sans-serif;font-size:9px;color:#526078;display:flex;justify-content:space-between}</style></head><body>' +
+        '@page{size:A4;margin:16mm}body{font-family:Georgia,serif;color:#1d2942;margin:0;font-size:12px}h1{font-size:30px;margin:0;color:#2A3D74;letter-spacing:-.02em}.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #2A3D74;padding-bottom:18px;margin-bottom:26px}.brand small{display:block;font-family:Arial,sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#b26748;margin-top:6px}.meta{text-align:right;font-family:Arial,sans-serif;font-size:10px;color:#526078;line-height:1.7}.meta strong{display:block;color:#2A3D74;font-size:12px}h2{font-size:18px;color:#2A3D74;margin:0 0 4px}.intro{font-family:Arial,sans-serif;font-size:11px;color:#526078;line-height:1.6;margin-bottom:18px}table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:10px}th{text-align:left;text-transform:uppercase;letter-spacing:.1em;font-size:8px;color:#fff;background:#2A3D74;padding:9px 8px}td{padding:10px 8px;border-bottom:1px solid #ddd8cf;vertical-align:top}td:nth-child(1){width:38px}td:nth-child(3),td:nth-child(4){width:92px;text-align:right}small{color:#667386}.lines{margin-top:16px;font-family:Arial,sans-serif;font-size:10px;color:#526078}.lines div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #eee}.lines strong{color:#1d2942;font-family:Arial,sans-serif}.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding:14px 0;border-top:1px solid #2A3D74;border-bottom:1px solid #ddd8cf}.total span{font-family:Arial,sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#526078}.total strong{font-size:22px;color:#2A3D74}.note{font-family:Arial,sans-serif;font-size:9px;line-height:1.6;color:#667386;margin-top:18px}.foot{position:fixed;bottom:0;left:0;right:0;border-top:1px solid #ddd8cf;padding-top:8px;font-family:Arial,sans-serif;font-size:9px;color:#526078;display:flex;justify-content:space-between}</style></head><body>' +
         '<div class="top"><div class="brand"><h1>CYLO GUATEMALA</h1><small>UNA SOLUCIÓN ESTRATÉGICA</small></div><div class="meta"><strong>COTIZACIÓN COMERCIAL</strong>Folio: ' + num + '<br>Fecha: ' + date + '</div></div>' +
         '<p class="intro">Cotización generada desde el catálogo en línea. Los precios son de referencia por caja y están sujetos a confirmación de disponibilidad, impuestos y entrega.</p>' +
         '<table><thead><tr><th>Cant.</th><th>Descripción</th><th>Precio U.</th><th>Subtotal</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-        '<div class="total"><span>Total Estimado:</span><strong>' + money(subtotal()) + '</strong></div>' +
-        '<p class="note">Documento generado para validación de inventario en PDF. Sujeto a confirmación de disponibilidad y precio. Para confirmar tu orden, envíala por WhatsApp al +502 4054-5591.</p>' +
+        '<div class="lines"><div><span>Subtotal (sin IVA):</span><strong>' + money(subtotal()) + '</strong></div>' +
+        '<div><span>IVA 5% (Pequeño Contribuyente):</span><strong>' + money(subtotal() * 0.05) + '</strong></div>' +
+        '<div><span>Envío:</span><strong>Gratis — incluido</strong></div></div>' +
+        '<div class="total"><span>Total Estimado:</span><strong>' + money(subtotal() * 1.05) + '</strong></div>' +
+        '<p class="note">Documento generado para validación de inventario en PDF. Precios sin IVA; se agrega 5% de IVA (Régimen de Pequeño Contribuyente) y se emite factura. Sujeto a confirmación de disponibilidad y precio. Para confirmar tu orden, envíala por WhatsApp al +502 4054-5591.</p>' +
         '<div class="foot"><span>cyloguatemala.me</span><span>+502 4054-5591</span></div>' +
         '</body></html>';
       win.document.open();
