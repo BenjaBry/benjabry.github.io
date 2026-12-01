@@ -306,6 +306,70 @@
   var QUOTE_KEY = 'cylo_quote_cart_v1';
   var QUOTE_WA = '50240545591';
 
+  // Precio de caja de las ofertas (OF-xx). Los carritos viejos guardaron el
+  // precio por unidad; se corrige al leer para no cobrar de menos.
+  var OFFER_BOX = {
+    'OF-01': 987.00, 'OF-02': 498.00, 'OF-03': 1350.00, 'OF-04': 690.00, 'OF-05': 640.00,
+    'OF-06': 855.00, 'OF-07': 831.60, 'OF-08': 1458.00, 'OF-09': 831.00, 'OF-10': 663.00
+  };
+
+  function normalizeOfferPrice(item) {
+    var p = Math.max(0, Number(item && item.price) || 0);
+    var sku = String((item && item.sku) || '');
+    if (/^OF-/.test(sku) && p > 0 && p < 100) return OFFER_BOX[sku] || p;
+    return p;
+  }
+
+  function b64uEncode(str) {
+    return btoa(unescape(encodeURIComponent(str)))
+      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function b64uDecode(str) {
+    var s = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    return decodeURIComponent(escape(atob(s)));
+  }
+
+  function copyText(text, done) {
+    var fallback = function () {
+      try { window.prompt('Copia este enlace:', text); } catch (e) {}
+      if (typeof done === 'function') done();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        if (typeof done === 'function') done();
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function buildOrderLink(cart) {
+    var items = cart.slice(0, 30).map(function (item) {
+      return [
+        String(item.sku || '').slice(0, 60),
+        String(item.name || '').slice(0, 160),
+        Number(item.price) || 0,
+        Math.min(999, Math.max(1, parseInt(item.qty, 10) || 1)),
+        String(item.units || '').slice(0, 90),
+        String(item.url || '').slice(0, 160)
+      ];
+    });
+    var payload = { v: 1, t: Date.now(), items: items };
+    return location.origin + '/tu-orden.html?o=' + b64uEncode(JSON.stringify(payload));
+  }
+
+  function moneyGTQ(n) {
+    return 'Q' + (Number(n) || 0).toLocaleString('es-GT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function escOrder(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
   function readQuoteCart() {
     try {
       var raw = localStorage.getItem(QUOTE_KEY);
@@ -317,7 +381,7 @@
         return {
           sku: String(item.sku).slice(0, 60),
           name: String(item.name).slice(0, 220),
-          price: Math.max(0, Number(item.price) || 0),
+          price: normalizeOfferPrice(item),
           units: String(item.units || '').slice(0, 80),
           url: String(item.url || '').slice(0, 300),
           image: String(item.image || '').slice(0, 500),
@@ -370,6 +434,22 @@
                 currency: 'GTQ',
                 value: grandTotal()
               });
+            }
+          } catch (e) {}
+        });
+      }
+
+      var shareBtn = document.getElementById('quoteCartShare');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+          if (!cart.length) { showToast('Agrega productos antes de compartir.'); return; }
+          var link = buildOrderLink(cart);
+          var open = document.getElementById('quoteCartShareOpen');
+          if (open) open.href = link;
+          copyText(link, function () { showToast('Enlace copiado. Compártelo para aprobación.'); });
+          try {
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'order_share_click', { cart_items: count(), cart_subtotal: subtotal() });
             }
           } catch (e) {}
         });
@@ -748,11 +828,11 @@
     /* ---------- Solicitar por WhatsApp (PDP) ---------- */
     function initWhatsAppRequestTracking() {
       // Botón “Solicitar por WhatsApp” en fichas de producto
-      $$('.purchase-direct').forEach(function (a) {
+      $$('[data-wa-request]').forEach(function (a) {
         a.addEventListener('click', function () {
           try {
             if (typeof window.gtag === 'function') {
-              window.gtag('event', 'whatsapp_request_click');
+              window.gtag('event', 'whatsapp_request_click', { cta: a.getAttribute('data-wa-cta') || 'pdp' });
             }
           } catch (e) {}
         });
@@ -763,6 +843,199 @@
     function initYear() {
       $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
     }
+
+  /* ---------- Checkout rápido (ofertas y top de rotación) ---------- */
+  function initBuyNow() {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-buy-now]');
+      if (!btn) return;
+      e.preventDefault();
+      var price = parseFloat(btn.getAttribute('data-price') || '0') || 0;
+      if (price <= 0) return;
+      var qty = Math.min(999, Math.max(1, parseInt(btn.getAttribute('data-qty'), 10) || 1));
+      var name = btn.getAttribute('data-product') || 'Producto CYLO';
+      var subtotal = price * qty;
+      var iva = Math.round(subtotal * 5) / 100;
+      var fee = Math.round((subtotal + iva) * 0.0525 * 100) / 100 + 2;
+      var cardTotal = subtotal + iva + fee;
+      var win = window.open('', '_blank');
+      var original = btn.innerHTML;
+      btn.innerHTML = 'Preparando pago...';
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'buy_now_click', {
+            currency: 'GTQ', value: cardTotal, sku: btn.getAttribute('data-sku') || ''
+          });
+        }
+      } catch (err) {}
+      fetch('https://cylo-pay.ochbenji.workers.dev/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: [{ name: name, price: price, qty: qty }] })
+      }).then(function (r) { return r.json(); }).then(function (data) {
+        var url = (data && data.checkout_url) ? data.checkout_url
+          : 'https://app.recurrente.com/s/ac_x4al09jr/pagar/' + cardTotal.toFixed(2) + '/GTQ';
+        if (win) { win.location = url; } else { window.location.href = url; }
+      }).catch(function () {
+        var fallback = 'https://app.recurrente.com/s/ac_x4al09jr/pagar/' + cardTotal.toFixed(2) + '/GTQ';
+        if (win) { win.location = fallback; } else { window.location.href = fallback; }
+      }).finally(function () {
+        btn.innerHTML = original;
+      });
+    });
+  }
+
+  /* ---------- Tu Orden compartible ---------- */
+  function initSharedOrder() {
+    var root = document.getElementById('sharedOrder');
+    if (!root) return;
+    var empty = document.getElementById('orderEmpty');
+    var raw = new URLSearchParams(window.location.search).get('o');
+    if (!raw) return;
+
+    var data;
+    try { data = JSON.parse(b64uDecode(raw)); } catch (err) { return; }
+    var rows = (data && Array.isArray(data.items)) ? data.items : [];
+    var items = rows.map(function (row) {
+      if (!Array.isArray(row)) return null;
+      var sku = String(row[0] || '').slice(0, 60);
+      var name = String(row[1] || '').slice(0, 220);
+      var price = Math.max(0, Number(row[2]) || 0);
+      var qty = Math.min(999, Math.max(1, parseInt(row[3], 10) || 1));
+      if (!sku || !name || price <= 0) return null;
+      return {
+        sku: sku, name: name, price: price, qty: qty,
+        units: String(row[4] || '').slice(0, 100),
+        url: String(row[5] || '').slice(0, 200)
+      };
+    }).filter(Boolean);
+    if (!items.length) return;
+
+    if (empty) empty.hidden = true;
+    root.hidden = false;
+
+    var subtotal = items.reduce(function (sum, item) { return sum + item.price * item.qty; }, 0);
+    var iva = Math.round(subtotal * 5) / 100;
+    var total = subtotal + iva;
+    var fee = Math.round(total * 0.0525 * 100) / 100 + 2;
+    var cardTotal = total + fee;
+
+    var when = Number(data.t) || Date.now();
+    var date = new Date(when);
+    var set = function (id, value) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = value;
+    };
+    set('orderDate', date.toLocaleDateString('es-GT', { day: '2-digit', month: 'short', year: 'numeric' }));
+    set('orderFolio', 'CYLO-' + Math.abs(when).toString(36).slice(-6).toUpperCase());
+    set('orderCount', items.length + (items.length === 1 ? ' línea' : ' líneas'));
+    set('orderSubtotal', moneyGTQ(subtotal));
+    set('orderIva', moneyGTQ(iva));
+    set('orderTotal', moneyGTQ(total));
+    set('orderCardTotal', moneyGTQ(cardTotal));
+
+    var tbody = document.getElementById('orderItems');
+    if (tbody) {
+      tbody.innerHTML = '';
+      items.forEach(function (item) {
+        var tr = document.createElement('tr');
+        var tdQty = document.createElement('td');
+        tdQty.textContent = item.qty;
+
+        var tdName = document.createElement('td');
+        var label = document.createElement('span');
+        label.textContent = item.name;
+        if (/^\//.test(item.url) || /^https?:\/\//.test(item.url)) {
+          var a = document.createElement('a');
+          a.href = item.url;
+          a.textContent = item.name;
+          tdName.appendChild(a);
+        } else {
+          tdName.appendChild(label);
+        }
+        var small = document.createElement('small');
+        small.textContent = item.sku + (item.units ? ' · ' + item.units : '');
+        tdName.appendChild(small);
+
+        var tdPrice = document.createElement('td');
+        tdPrice.textContent = moneyGTQ(item.price);
+        var tdLine = document.createElement('td');
+        tdLine.textContent = moneyGTQ(item.price * item.qty);
+
+        tr.appendChild(tdQty);
+        tr.appendChild(tdName);
+        tr.appendChild(tdPrice);
+        tr.appendChild(tdLine);
+        tbody.appendChild(tr);
+      });
+    }
+
+    var lines = ['Hola CYLO, quiero aprobar esta orden:', ''];
+    items.forEach(function (item) {
+      lines.push('• ' + item.qty + ' × ' + item.name + ' (SKU ' + item.sku + ')' +
+        (item.units ? ' — ' + item.units : '') + ' — ' + moneyGTQ(item.price * item.qty));
+    });
+    lines.push('', 'Subtotal: ' + moneyGTQ(subtotal), 'IVA 5%: ' + moneyGTQ(iva),
+      'Total: ' + moneyGTQ(total), '', 'Enlace: ' + window.location.href);
+    var wa = document.getElementById('orderWa');
+    if (wa) wa.href = 'https://wa.me/' + QUOTE_WA + '?text=' + encodeURIComponent(lines.join('\n'));
+
+    var pdf = document.getElementById('orderPdf');
+    if (pdf) {
+      pdf.addEventListener('click', function () {
+        var win = window.open('', '_blank', 'width=880,height=1000');
+        if (!win) return;
+        var rowsHtml = items.map(function (item) {
+          return '<tr><td>' + item.qty + '</td><td><strong>' + escOrder(item.name) +
+            '</strong><br><small>' + escOrder(item.sku) + (item.units ? ' | ' + escOrder(item.units) : '') +
+            '</small></td><td>' + moneyGTQ(item.price) + '</td><td>' + moneyGTQ(item.price * item.qty) + '</td></tr>';
+        }).join('');
+        var doc = '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Orden ' +
+          escOrder(document.getElementById('orderFolio').textContent) + ' | CYLO Guatemala</title><style>' +
+          '@page{size:A4;margin:16mm}body{font-family:Georgia,serif;color:#1d2942;margin:0;font-size:12px}h1{font-size:30px;margin:0;color:#2A3D74}.top{display:flex;justify-content:space-between;border-bottom:2px solid #2A3D74;padding-bottom:18px;margin-bottom:24px}.brand small{display:block;font-family:Arial,sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#b26748;margin-top:6px}.meta{text-align:right;font-family:Arial,sans-serif;font-size:10px;color:#526078;line-height:1.7}.meta strong{display:block;color:#2A3D74;font-size:12px}table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:10px}th{text-align:left;text-transform:uppercase;letter-spacing:.1em;font-size:8px;color:#fff;background:#2A3D74;padding:9px 8px}td{padding:10px 8px;border-bottom:1px solid #ddd8cf;vertical-align:top}td:nth-child(1){width:38px}td:nth-child(3),td:nth-child(4){width:92px;text-align:right}small{color:#667386}.lines{margin-top:16px;font-family:Arial,sans-serif;font-size:10px;color:#526078}.lines div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee}.total{display:flex;justify-content:space-between;margin-top:16px;padding:12px 0;border-top:1px solid #2A3D74}.total strong{font-size:22px;color:#2A3D74}.note{font-family:Arial,sans-serif;font-size:9px;line-height:1.6;color:#667386;margin-top:18px}</style></head><body>' +
+          '<div class="top"><div class="brand"><h1>CYLO GUATEMALA</h1><small>TU ORDEN · APROBACIÓN</small></div><div class="meta"><strong>' +
+          escOrder(document.getElementById('orderFolio').textContent) + '</strong>' +
+          escOrder(document.getElementById('orderDate').textContent) + '</div></div>' +
+          '<table><thead><tr><th>Cant.</th><th>Producto</th><th>Precio caja</th><th>Subtotal</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+          '<div class="lines"><div><span>Subtotal (sin IVA)</span><strong>' + moneyGTQ(subtotal) + '</strong></div>' +
+          '<div><span>IVA 5%</span><strong>' + moneyGTQ(iva) + '</strong></div>' +
+          '<div><span>Envío</span><strong>Gratis — incluido</strong></div></div>' +
+          '<div class="total"><span>Total por depósito o transferencia</span><strong>' + moneyGTQ(total) + '</strong></div>' +
+          '<p class="note">Precios de referencia por caja, sin IVA. Sujeto a confirmación de disponibilidad y precio. Envío gratis incluido. Para aprobar, responde por WhatsApp al +502 4054-5591.</p>' +
+          '</body></html>';
+        win.document.open();
+        win.document.write(doc);
+        win.document.close();
+        setTimeout(function () { try { win.focus(); win.print(); } catch (e) {} }, 350);
+      });
+    }
+
+    var load = document.getElementById('orderLoad');
+    if (load) {
+      load.addEventListener('click', function () {
+        var payload = items.map(function (item) {
+          return {
+            sku: item.sku, name: item.name, price: item.price, units: item.units,
+            url: item.url, image: '', qty: item.qty
+          };
+        });
+        try { localStorage.setItem(QUOTE_KEY, JSON.stringify(payload)); } catch (e) {}
+        load.textContent = 'Orden cargada ✓';
+        load.disabled = true;
+        try { window.alert('Orden cargada en tu carrito. Abre el catálogo o vuelve a esta página para pagar.'); } catch (e) {}
+      });
+    }
+
+    var copy = document.getElementById('orderCopy');
+    if (copy) {
+      copy.addEventListener('click', function () {
+        copyText(window.location.href, function () {
+          copy.textContent = 'Enlace copiado ✓';
+          setTimeout(function () { copy.textContent = 'Copiar enlace'; }, 1800);
+        });
+      });
+    }
+  }
 
   /* ---------- init ---------- */
     function init() {
@@ -777,6 +1050,8 @@
       initQuoteFormBridge();
       initZigiModal();
       initWhatsAppRequestTracking();
+      initBuyNow();
+      initSharedOrder();
       initCookies();
       initYear();
     }
