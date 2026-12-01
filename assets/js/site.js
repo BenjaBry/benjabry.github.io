@@ -501,7 +501,7 @@
         var line = '• ' + item.qty + ' × ' + item.name + ' (SKU ' + item.sku + ')';
         if (item.units) line += ' — ' + item.units;
         if (item.price > 0) {
-          line += ' — ' + money(item.price) + ' c/u — Subtotal ' + money(item.price * item.qty);
+          line += ' — ' + money(item.price) + ' por caja — Subtotal ' + money(item.price * item.qty);
         }
         lines.push(line);
       });
@@ -558,7 +558,7 @@
             name +
             (item.units ? '<span class="quote-cart-units">' + escapeHtml(item.units) + '</span>' : '') +
             '<div class="quote-cart-line">' +
-              '<span class="quote-cart-price">' + (item.price > 0 ? money(item.price) + ' <small>c/u</small>' : 'Precio a confirmar') + '</span>' +
+              '<span class="quote-cart-price">' + (item.price > 0 ? money(item.price) + ' <small>caja</small>' : 'Precio a confirmar') + '</span>' +
               '<div class="quote-cart-qty">' +
                 '<button type="button" data-cart-dec aria-label="Quitar una caja de ' + escapeHtml(item.name) + '">−</button>' +
                 '<input class="quote-cart-qty-input" type="number" min="1" max="999" step="1" inputmode="numeric" value="' + item.qty + '" data-cart-qty aria-label="Cajas de ' + escapeHtml(item.name) + '">' +
@@ -642,7 +642,7 @@
         '@page{size:A4;margin:16mm}body{font-family:Georgia,serif;color:#1d2942;margin:0;font-size:12px}h1{font-size:30px;margin:0;color:#2A3D74;letter-spacing:-.02em}.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #2A3D74;padding-bottom:18px;margin-bottom:26px}.brand small{display:block;font-family:Arial,sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#b26748;margin-top:6px}.meta{text-align:right;font-family:Arial,sans-serif;font-size:10px;color:#526078;line-height:1.7}.meta strong{display:block;color:#2A3D74;font-size:12px}h2{font-size:18px;color:#2A3D74;margin:0 0 4px}.intro{font-family:Arial,sans-serif;font-size:11px;color:#526078;line-height:1.6;margin-bottom:18px}table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:10px}th{text-align:left;text-transform:uppercase;letter-spacing:.1em;font-size:8px;color:#fff;background:#2A3D74;padding:9px 8px}td{padding:10px 8px;border-bottom:1px solid #ddd8cf;vertical-align:top}td:nth-child(1){width:38px}td:nth-child(3),td:nth-child(4){width:92px;text-align:right}small{color:#667386}.lines{margin-top:16px;font-family:Arial,sans-serif;font-size:10px;color:#526078}.lines div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #eee}.lines strong{color:#1d2942;font-family:Arial,sans-serif}.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding:14px 0;border-top:1px solid #2A3D74;border-bottom:1px solid #ddd8cf}.total span{font-family:Arial,sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#526078}.total strong{font-size:22px;color:#2A3D74}.note{font-family:Arial,sans-serif;font-size:9px;line-height:1.6;color:#667386;margin-top:18px}.foot{position:fixed;bottom:0;left:0;right:0;border-top:1px solid #ddd8cf;padding-top:8px;font-family:Arial,sans-serif;font-size:9px;color:#526078;display:flex;justify-content:space-between}</style></head><body>' +
         '<div class="top"><div class="brand"><h1>CYLO GUATEMALA</h1><small>UNA SOLUCIÓN ESTRATÉGICA</small></div><div class="meta"><strong>COTIZACIÓN COMERCIAL</strong>Folio: ' + num + '<br>Fecha: ' + date + '</div></div>' +
         '<p class="intro">Cotización generada desde el catálogo en línea. Los precios son de referencia por caja y están sujetos a confirmación de disponibilidad, impuestos y entrega.</p>' +
-        '<table><thead><tr><th>Cant.</th><th>Descripción</th><th>Precio U.</th><th>Subtotal</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<table><thead><tr><th>Cant.</th><th>Descripción</th><th>Precio caja</th><th>Subtotal</th></tr></thead><tbody>' + rows + '</tbody></table>' +
         '<div class="lines"><div><span>Subtotal (sin IVA):</span><strong>' + money(subtotal()) + '</strong></div>' +
         '<div><span>IVA (5%):</span><strong>' + money(subtotal() * 0.05) + '</strong></div>' +
         '<div><span>Envío:</span><strong>Gratis — incluido</strong></div></div>' +
@@ -786,8 +786,9 @@
       } else {
         data = btn.dataset;
       }
-      var qtyEl = box ? box.querySelector('#qtyValue') : null;
-      var qty = qtyEl ? (parseInt(qtyEl.textContent, 10) || 1) : 1;
+      var qtyFrom = btn.getAttribute('data-qty-from');
+      var qtyEl = box ? box.querySelector('#qtyValue') : (qtyFrom ? document.querySelector(qtyFrom) : null);
+      var qty = qtyEl ? (parseInt(qtyEl.textContent, 10) || 1) : Math.max(1, parseInt(btn.getAttribute('data-qty'), 10) || 1);
       add(data, qty);
       if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.innerHTML);
       btn.classList.add('is-added');
@@ -852,7 +853,9 @@
       e.preventDefault();
       var price = parseFloat(btn.getAttribute('data-price') || '0') || 0;
       if (price <= 0) return;
-      var qty = Math.min(999, Math.max(1, parseInt(btn.getAttribute('data-qty'), 10) || 1));
+      var qtyFrom = btn.getAttribute('data-qty-from');
+      var qtyEl = qtyFrom ? document.querySelector(qtyFrom) : null;
+      var qty = qtyEl ? (parseInt(qtyEl.textContent, 10) || 1) : Math.min(999, Math.max(1, parseInt(btn.getAttribute('data-qty'), 10) || 1));
       var name = btn.getAttribute('data-product') || 'Producto CYLO';
       var subtotal = price * qty;
       var iva = Math.round(subtotal * 5) / 100;

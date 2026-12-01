@@ -2183,3 +2183,49 @@ body::after { content: none; }
   .order-totals { max-width: none; }
   .cat-landing-actions .btn, .top-actions .btn { width: 100%; }
 }
+
+/* ---------- 31. Conversión y claridad de compra ---------- */
+.hero-micro { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 18px; font-family: var(--font-label); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.hero-micro span { display: inline-flex; align-items: center; gap: 6px; }
+.hero-micro span + span::before { content: "·"; color: var(--accent); font-size: 0.8rem; }
+.hero-inline-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 13px; font-family: var(--font-label); font-size: 0.56rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.hero-inline-link:hover { color: var(--navy); }
+
+.assurance-band { background: var(--white); border-block: 1px solid var(--line); }
+.assurance-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); }
+.assurance-item { background: var(--white); padding: 18px 20px; }
+.assurance-item strong { display: block; font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; line-height: 1.15; color: var(--navy); }
+.assurance-item span { display: block; margin-top: 4px; font-size: 0.67rem; line-height: 1.45; color: var(--muted); }
+
+.prod-price { display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
+.prod-unit-cost { margin-top: 3px; font-family: var(--font-label); font-size: 0.5rem; font-style: normal; font-weight: 600; letter-spacing: 0.04em; color: var(--accent-deep); white-space: nowrap; }
+.price-unit { display: inline-block; margin-top: 7px; padding: 4px 9px; background: var(--paper); border: 1px solid var(--line); font-family: var(--font-label); font-size: 0.56rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-deep); }
+.purchase-reassure { margin-top: 10px; font-size: 0.7rem; line-height: 1.5; color: var(--muted); }
+.pdp-date { display: inline-flex; align-items: center; gap: 4px; margin-top: 7px; font-size: 0.7rem; color: var(--navy); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.pdp-date:hover { color: var(--accent-deep); }
+.related-unit { display: block; margin-top: 4px; font-size: 0.6rem; line-height: 1.4; color: var(--muted); }
+.related-add { width: 100%; margin-top: 10px; padding: 8px 10px; border: 1px solid var(--navy); background: transparent; color: var(--navy); font-family: var(--font-label); font-size: 0.5rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s, color 0.2s; }
+.related-add:hover { background: var(--navy); color: var(--cream); }
+.related-add.is-added { background: #1D8A4E; border-color: #1D8A4E; color: #fff; }
+
+.home-offer-box { display: block; font-family: var(--font-label); font-size: 0.56rem; letter-spacing: 0.02em; color: var(--muted); }
+.home-offer-box strong { font-family: var(--font-display); font-size: 0.86rem; font-weight: 600; color: var(--navy); }
+.offers-trust { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; font-family: var(--font-label); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.offers-trust span { display: inline-flex; align-items: center; gap: 5px; }
+
+@media (max-width: 900px) {
+  .assurance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .assurance-grid { grid-template-columns: 1fr; }
+  .assurance-item { padding: 14px 18px; }
+  .hero-micro { gap: 5px 10px; font-size: 0.5rem; }
+  .prod-price { align-items: flex-end; }
+  .prod-unit-cost { font-size: 0.46rem; }
+  .purchase-row .btn { min-width: 0; }
+}
+
+/* Enlaces apilados en la guía de categoría */
+.cat-landing-aside .link-arrow { display: block; width: fit-content; }
+.pdp-pay-now { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; padding: 0 0 2px; border-bottom: 1px solid var(--accent); background: none; font-family: var(--font-label); font-size: 0.58rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
+.pdp-pay-now:hover { color: var(--accent-deep); }
