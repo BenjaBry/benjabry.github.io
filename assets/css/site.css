@@ -2124,6 +2124,7 @@ body::after { content: none; }
 .offer-cta.is-pay:hover { background: var(--ship-red-dark); border-color: var(--ship-red-dark); color: #fff; }
 .offer-box-price { display: block; margin-top: 4px; font-size: 0.6rem; line-height: 1.4; color: var(--muted); }
 .offer-box-price strong { font-family: var(--font-display); font-size: 0.82rem; color: var(--navy); }
+.offer-pay-note { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line-soft); font-size: 0.62rem; line-height: 1.5; color: var(--muted); }
 
 /* Compartir orden desde el carrito */
 .quote-cart-share-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 0 8px; }
