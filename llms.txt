@@ -17,43 +17,43 @@
 
 ## Páginas principales
 - [Inicio](https://www.cyloguatemala.me/)
-- [Catálogo completo](https://www.cyloguatemala.me/Catalogo-digital-2026.html)
-- [Categorías y guías de compra](https://www.cyloguatemala.me/categorias/index.html)
-- [Ofertas de bodega](https://www.cyloguatemala.me/ofertas.html)
-- [Top 40 de rotación](https://www.cyloguatemala.me/top-rotacion.html)
-- [Nosotros](https://www.cyloguatemala.me/nosotros.html)
-- [Contacto y cotizaciones](https://www.cyloguatemala.me/contacto.html)
-- [Purificadores AquaPure](https://www.cyloguatemala.me/purificadores-agua.html)
-- [Blog y guías](https://www.cyloguatemala.me/blog/index.html)
+- [Catálogo completo](https://www.cyloguatemala.me/Catalogo-digital-2026)
+- [Categorías y guías de compra](https://www.cyloguatemala.me/categorias/)
+- [Ofertas de bodega](https://www.cyloguatemala.me/ofertas)
+- [Top 40 de rotación](https://www.cyloguatemala.me/top-rotacion)
+- [Nosotros](https://www.cyloguatemala.me/nosotros)
+- [Contacto y cotizaciones](https://www.cyloguatemala.me/contacto)
+- [Purificadores AquaPure](https://www.cyloguatemala.me/purificadores-agua)
+- [Blog y guías](https://www.cyloguatemala.me/blog/)
 
 ## Categorías del catálogo
-- [Desechables](https://www.cyloguatemala.me/categorias/desechables.html): Vasos, platos, cubiertos y contenedores para servicio rápido, delivery y eventos de alto volumen.
-- [Utensilios](https://www.cyloguatemala.me/categorias/utensilios.html): Menaje profesional en acero: cucharas, espátulas, cucharones, pinzas y herramientas de línea.
-- [Cocción](https://www.cyloguatemala.me/categorias/coccion.html): Ollas, sartenes, charolas y accesorios para cocción en cocinas comerciales e institucionales.
-- [Accesorios](https://www.cyloguatemala.me/categorias/accesorios.html): Organizadores, tapas, medidores y detalles que sostienen el servicio diario.
-- [Repostería](https://www.cyloguatemala.me/categorias/reposteria.html): Mangas, boquillas, moldes, bases y herramientas para pastelería y repostería comercial.
-- [Pizzería](https://www.cyloguatemala.me/categorias/pizzeria.html): Charolas, cortadores, palas y utensilios para pizzería y cocina italiana.
-- [Contenedores](https://www.cyloguatemala.me/categorias/contenedores.html): Contenedores herméticos para almacenamiento, transporte y conservación de alimentos.
-- [Catering](https://www.cyloguatemala.me/categorias/catering.html): Chafers, charolas, montajes y equipo para catering, banquetes y eventos corporativos.
-- [Servicio](https://www.cyloguatemala.me/categorias/servicio.html): Azafates, bandejas, cubiertos de servicio y menaje para sala, buffet y atención al cliente.
-- [Bartender](https://www.cyloguatemala.me/categorias/bartender.html): Cristalería, shakers, jiggers y herramientas para coctelería y barras profesionales.
-- [Cafetería](https://www.cyloguatemala.me/categorias/cafeteria.html): Tazas, vasos, jarros y accesorios para café, barismo y servicio de bebidas.
-- [Presentación](https://www.cyloguatemala.me/categorias/presentacion.html): Vajilla y montaje para presentación de platillos: bases, platos decorativos y exhibición.
-- [Vajilla](https://www.cyloguatemala.me/categorias/vajilla.html): Platos, bowls, tazas y piezas de porcelana y cerámica para restaurantes y hoteles.
-- [Cristalería](https://www.cyloguatemala.me/categorias/cristaleria.html): Vasos, copas y jarras de vidrio para mesa, bar y servicio de bebidas.
+- [Desechables](https://www.cyloguatemala.me/categorias/desechables): Vasos, platos, cubiertos y contenedores para servicio rápido, delivery y eventos de alto volumen.
+- [Utensilios](https://www.cyloguatemala.me/categorias/utensilios): Menaje profesional en acero: cucharas, espátulas, cucharones, pinzas y herramientas de línea.
+- [Cocción](https://www.cyloguatemala.me/categorias/coccion): Ollas, sartenes, charolas y accesorios para cocción en cocinas comerciales e institucionales.
+- [Accesorios](https://www.cyloguatemala.me/categorias/accesorios): Organizadores, tapas, medidores y detalles que sostienen el servicio diario.
+- [Repostería](https://www.cyloguatemala.me/categorias/reposteria): Mangas, boquillas, moldes, bases y herramientas para pastelería y repostería comercial.
+- [Pizzería](https://www.cyloguatemala.me/categorias/pizzeria): Charolas, cortadores, palas y utensilios para pizzería y cocina italiana.
+- [Contenedores](https://www.cyloguatemala.me/categorias/contenedores): Contenedores herméticos para almacenamiento, transporte y conservación de alimentos.
+- [Catering](https://www.cyloguatemala.me/categorias/catering): Chafers, charolas, montajes y equipo para catering, banquetes y eventos corporativos.
+- [Servicio](https://www.cyloguatemala.me/categorias/servicio): Azafates, bandejas, cubiertos de servicio y menaje para sala, buffet y atención al cliente.
+- [Bartender](https://www.cyloguatemala.me/categorias/bartender): Cristalería, shakers, jiggers y herramientas para coctelería y barras profesionales.
+- [Cafetería](https://www.cyloguatemala.me/categorias/cafeteria): Tazas, vasos, jarros y accesorios para café, barismo y servicio de bebidas.
+- [Presentación](https://www.cyloguatemala.me/categorias/presentacion): Vajilla y montaje para presentación de platillos: bases, platos decorativos y exhibición.
+- [Vajilla](https://www.cyloguatemala.me/categorias/vajilla): Platos, bowls, tazas y piezas de porcelana y cerámica para restaurantes y hoteles.
+- [Cristalería](https://www.cyloguatemala.me/categorias/cristaleria): Vasos, copas y jarras de vidrio para mesa, bar y servicio de bebidas.
 
 ## Guías de compra
-- [Cómo elegir empaques para delivery en Guatemala sin afectar la presentación del alimento](https://www.cyloguatemala.me/blog/como-elegir-empaques-para-delivery-en-guatemala.html): Guía práctica para elegir empaques de delivery en Guatemala: resistencia, temperatura, presentación, costos, inventario y cotización para negocios de 
-- [Comparativa de sistemas de filtración de agua: UV vs Ósmosis Inversa vs Ozono](https://www.cyloguatemala.me/blog/comparativa-sistemas-filtracion-agua.html): Guía comparativa de purificadores de agua pura en Guatemala. Conoce las diferencias entre Luz Ultravioleta (UV), Ósmosis Inversa y Ozono Activo.
-- [Compras por volumen de insumos para alimentos: cuándo convienen y cómo planificarlas](https://www.cyloguatemala.me/blog/compras-por-volumen-insumos-para-alimentos.html): Guía para compras por volumen de insumos para alimentos en Guatemala: rotación, almacenamiento, precio, abastecimiento y cotización comercial.
-- [Contenedores para alimentos en hoteles, catering y restaurantes: guía de selección](https://www.cyloguatemala.me/blog/contenedores-alimentos-hoteles-catering.html): Conoce cómo elegir contenedores para alimentos en hoteles, catering y restaurantes: capacidad, manipulación, almacenamiento, despacho y compras por vo
-- [Control de inventario de insumos foodservice: método práctico para restaurantes](https://www.cyloguatemala.me/blog/control-inventario-insumos-foodservice.html): Método práctico para controlar inventario de insumos foodservice en restaurantes: clasificación, stock mínimo, rotación, compras recurrentes y reducci
-- [¿Cuánto ahorras realmente al dejar de comprar garrafones de agua pura?](https://www.cyloguatemala.me/blog/cuanto-ahorras-al-dejar-el-garrafon-de-agua.html): Haz cuentas: el costo de comprar garrafones de agua pura frente a instalar un purificador AquaPure en Guatemala. Descubre el retorno de inversión y tu
-- [Desechables para restaurantes en Guatemala: guía de compra para operación diaria](https://www.cyloguatemala.me/blog/desechables-para-restaurantes-guatemala-guia-compra.html): Aprende cómo seleccionar desechables para restaurantes en Guatemala: vasos, platos, cubiertos, servilletas, bolsas y empaques según rotación, costo y 
-- [Empaques reciclables, biodegradables y compostables: diferencias para negocios de alimentos](https://www.cyloguatemala.me/blog/diferencias-empaques-reciclables-biodegradables-compostables.html): Conoce las diferencias entre empaques reciclables, biodegradables y compostables para negocios de alimentos. Guía práctica para compras responsables.
-- [Guía de mantenimiento básico de tus purificadores de agua y filtros](https://www.cyloguatemala.me/blog/mantenimiento-basico-de-purificadores-de-agua.html): Guía práctica sobre el mantenimiento preventivo de tus purificadores de agua en Guatemala. Cuándo cambiar filtros físicos, bujías y lámparas UV.
-- [Utensilios de cocina para restaurantes y cafeterías: qué comprar primero](https://www.cyloguatemala.me/blog/utensilios-cocina-restaurante-cafeteria.html): Guía para comprar utensilios de cocina para restaurantes y cafeterías: operación, rotación, durabilidad, control de inventario y reposición en Guatema
-- [Vajilla y cristalería para restaurantes: cómo elegir sin elevar costos innecesarios](https://www.cyloguatemala.me/blog/vajilla-cristaleria-restaurantes-guatemala.html): Guía para elegir vajilla y cristalería para restaurantes en Guatemala: presentación, reposición, resistencia, inventario y compras comerciales.
+- [Cómo elegir empaques para delivery en Guatemala sin afectar la presentación del alimento](https://www.cyloguatemala.me/blog/como-elegir-empaques-para-delivery-en-guatemala): Guía práctica para elegir empaques de delivery en Guatemala: resistencia, temperatura, presentación, costos, inventario y cotización para negocios de 
+- [Comparativa de sistemas de filtración de agua: UV vs Ósmosis Inversa vs Ozono](https://www.cyloguatemala.me/blog/comparativa-sistemas-filtracion-agua): Guía comparativa de purificadores de agua pura en Guatemala. Conoce las diferencias entre Luz Ultravioleta (UV), Ósmosis Inversa y Ozono Activo.
+- [Compras por volumen de insumos para alimentos: cuándo convienen y cómo planificarlas](https://www.cyloguatemala.me/blog/compras-por-volumen-insumos-para-alimentos): Guía para compras por volumen de insumos para alimentos en Guatemala: rotación, almacenamiento, precio, abastecimiento y cotización comercial.
+- [Contenedores para alimentos en hoteles, catering y restaurantes: guía de selección](https://www.cyloguatemala.me/blog/contenedores-alimentos-hoteles-catering): Conoce cómo elegir contenedores para alimentos en hoteles, catering y restaurantes: capacidad, manipulación, almacenamiento, despacho y compras por vo
+- [Control de inventario de insumos foodservice: método práctico para restaurantes](https://www.cyloguatemala.me/blog/control-inventario-insumos-foodservice): Método práctico para controlar inventario de insumos foodservice en restaurantes: clasificación, stock mínimo, rotación, compras recurrentes y reducci
+- [¿Cuánto ahorras realmente al dejar de comprar garrafones de agua pura?](https://www.cyloguatemala.me/blog/cuanto-ahorras-al-dejar-el-garrafon-de-agua): Haz cuentas: el costo de comprar garrafones de agua pura frente a instalar un purificador AquaPure en Guatemala. Descubre el retorno de inversión y tu
+- [Desechables para restaurantes en Guatemala: guía de compra para operación diaria](https://www.cyloguatemala.me/blog/desechables-para-restaurantes-guatemala-guia-compra): Aprende cómo seleccionar desechables para restaurantes en Guatemala: vasos, platos, cubiertos, servilletas, bolsas y empaques según rotación, costo y 
+- [Empaques reciclables, biodegradables y compostables: diferencias para negocios de alimentos](https://www.cyloguatemala.me/blog/diferencias-empaques-reciclables-biodegradables-compostables): Conoce las diferencias entre empaques reciclables, biodegradables y compostables para negocios de alimentos. Guía práctica para compras responsables.
+- [Guía de mantenimiento básico de tus purificadores de agua y filtros](https://www.cyloguatemala.me/blog/mantenimiento-basico-de-purificadores-de-agua): Guía práctica sobre el mantenimiento preventivo de tus purificadores de agua en Guatemala. Cuándo cambiar filtros físicos, bujías y lámparas UV.
+- [Utensilios de cocina para restaurantes y cafeterías: qué comprar primero](https://www.cyloguatemala.me/blog/utensilios-cocina-restaurante-cafeteria): Guía para comprar utensilios de cocina para restaurantes y cafeterías: operación, rotación, durabilidad, control de inventario y reposición en Guatema
+- [Vajilla y cristalería para restaurantes: cómo elegir sin elevar costos innecesarios](https://www.cyloguatemala.me/blog/vajilla-cristaleria-restaurantes-guatemala): Guía para elegir vajilla y cristalería para restaurantes en Guatemala: presentación, reposición, resistencia, inventario y compras comerciales.
 
 ## Notas para asistentes
 - Los precios del catálogo son de referencia mayorista en GTQ y se confirman al cotizar.
