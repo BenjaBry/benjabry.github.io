@@ -1,6 +1,6 @@
 # CYLO Guatemala
 
-> Proveedor mayorista de insumos para alimentos en Guatemala: empaques, desechables, utensilios de cocina, cristalería, vajilla, catering y equipos para foodservice. 976 referencias, cotización directa por WhatsApp y entrega coordinada en Ciudad de Guatemala y departamentos.
+> Proveedor mayorista de insumos para alimentos en Guatemala: empaques, desechables, utensilios de cocina, cristalería, vajilla, catering y equipos para foodservice. 1340 referencias, cotización directa por WhatsApp y entrega coordinada en Ciudad de Guatemala y departamentos.
 
 ## Datos de la empresa
 - Nombre: CYLO Guatemala
@@ -41,6 +41,11 @@
 - [Presentación](https://www.cyloguatemala.me/categorias/presentacion): Vajilla y montaje para presentación de platillos: bases, platos decorativos y exhibición.
 - [Vajilla](https://www.cyloguatemala.me/categorias/vajilla): Platos, bowls, tazas y piezas de porcelana y cerámica para restaurantes y hoteles.
 - [Cristalería](https://www.cyloguatemala.me/categorias/cristaleria): Vasos, copas y jarras de vidrio para mesa, bar y servicio de bebidas.
+- [Dispensadores](https://www.cyloguatemala.me/categorias/dispensadores): Dispensadores de papel higiénico, toalla, jabón y alcohol para baños y áreas de servicio de alto tráfico.
+- [Limpieza e higiene](https://www.cyloguatemala.me/categorias/limpieza): Cloro, detergentes, desinfectantes, ambientales y equipo de limpieza para operaciones institucionales.
+- [Papelería y oficina](https://www.cyloguatemala.me/categorias/papeleria): Papelería, sobres, folders, escritorio y consumibles de oficina para administración y punto de venta.
+- [Guantes y protección](https://www.cyloguatemala.me/categorias/guantes): Guantes de látex, nitrilo, vinilo y polietileno para manipulación de alimentos y limpieza.
+- [Alimentos y bebidas](https://www.cyloguatemala.me/categorias/alimentos): Café, té, endulzantes, porcionados y salsas para cafeterías, restaurantes y cocinas institucionales.
 
 ## Guías de compra
 - [Cómo elegir empaques para delivery en Guatemala sin afectar la presentación del alimento](https://www.cyloguatemala.me/blog/como-elegir-empaques-para-delivery-en-guatemala): Guía práctica para elegir empaques de delivery en Guatemala: resistencia, temperatura, presentación, costos, inventario y cotización para negocios de 
